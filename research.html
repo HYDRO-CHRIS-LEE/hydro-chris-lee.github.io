@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research · Chris Lee</title>
+  <meta name="description" content="RAFTS, the Rainfall-to-Flood Translator from Satellites: inputs, pipeline, flood-event results and outputs. Plus quantum machine learning in hydrology and an archive of research from Yonsei University.">
+  <link rel="icon" href="assets/img/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  <script>try{if(localStorage.getItem('jl-theme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="topnav" data-od-id="topnav">
+    <div class="wrap">
+      <a class="logo" href="index.html" data-od-id="nav-logo"><span class="logo-mark" aria-hidden="true"></span>Chris Lee</a>
+      <nav class="navlinks" aria-label="Primary">
+        <a class="navlink" href="index.html">Home</a>
+        <a class="navlink" href="research.html" aria-current="page">Research</a>
+        <a class="navlink" href="publications.html">Publications</a>
+        <a class="navlink" href="moments.html">Moments</a>
+      </nav>
+      <div class="navright">
+        <span class="clock">Irvine — CA · <span data-clock>--:--</span></span>
+        <button class="toggle" type="button" data-theme-toggle aria-label="Toggle light and dark theme"><span class="toggle-track"><span class="toggle-handle"></span></span><span class="toggle-label" data-theme-label>Light</span></button>
+        <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-menu" data-od-id="mobile-menu">
+    <a href="index.html">Home</a>
+    <a href="research.html" aria-current="page">Research</a>
+    <a href="publications.html">Publications</a>
+    <a href="moments.html">Moments</a>
+  </div>
+
+  <main id="content">
+    <section class="page-head wrap" data-od-id="research-head">
+      <p class="eyebrow">Research</p>
+      <h1>Current work, and the <em class="flourish">archive</em>.</h1>
+      <p class="lead">Two doctoral threads in progress at CHRS, and the research from Yonsei University that led here.</p>
+      <div class="row-between" style="margin-top: 40px;">
+        <div class="tabs" role="group" aria-label="Filter projects" data-od-id="research-filter">
+          <button class="tab" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="tab" type="button" data-filter="current" aria-pressed="false">Current</button>
+          <button class="tab" type="button" data-filter="archive" aria-pressed="false">Archive</button>
+        </div>
+        <span class="ui muted" data-filter-count>08 projects</span>
+      </div>
+    </section>
+
+    <!-- ═══════════════ RAFTS · long-form ═══════════════ -->
+    <section class="section" id="rafts" data-kind="current" data-od-id="rafts">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="idx">01</span>
+          <span class="status">In progress · PhD</span>
+          <span class="ui muted">CHRS · UC Irvine · 2025 –</span>
+        </div>
+        <div class="split">
+          <div class="sticky">
+            <h2 data-od-id="rafts-title">RAFTS</h2>
+            <p class="flourish" style="font-size: clamp(24px, 2.4vw, 34px); line-height: 1.15; margin-top: 12px;">Rainfall-to-Flood Translator from Satellites</p>
+            <p class="muted" style="margin-top: 20px; max-width: 36ch;">Global flood inundation modeling using machine learning, with Prof. Amir AghaKouchak at the Center for Hydrometeorology &amp; Remote Sensing.</p>
+            <nav class="subnav" aria-label="RAFTS sections" data-od-id="rafts-subnav">
+              <a href="#rafts-overview"><span>Overview</span><span class="mono">1.1</span></a>
+              <a href="#rafts-inputs"><span>Satellite inputs</span><span class="mono">1.2</span></a>
+              <a href="#rafts-pipeline"><span>Pipeline</span><span class="mono">1.3</span></a>
+              <a href="#rafts-events"><span>Flood events</span><span class="mono">1.4</span></a>
+              <a href="#rafts-outputs"><span>Outputs</span><span class="mono">1.5</span></a>
+            </nav>
+          </div>
+
+          <div>
+            <!-- 1.1 Overview -->
+            <div id="rafts-overview" class="stack" style="--stack: 28px;" data-od-id="rafts-overview">
+              <p class="body-lg">RAFTS estimates per-event surface-water inundation in ungauged basins by fusing satellite observations (Sentinel-1 SAR, MODIS, IMERG precipitation) with a triangulated landscape mesh and the Forcing × Landscape × Observation (FLO) probabilistic model.</p>
+              <p class="body-lg muted">The pipeline runs end-to-end per chip or bounding-box domain, from GEE-mediated data acquisition through constraint-aware mesh generation, the FLO soft-anchor extent solve, CVWL water-depth estimation and structured-ensemble uncertainty, and emits diagnostic figures plus reproducible metric reports.</p>
+              <ul class="tags" aria-label="Inputs and components">
+                <li class="tag">Sentinel-1 SAR</li><li class="tag">MODIS</li><li class="tag">IMERG precipitation</li><li class="tag">Landscape mesh</li><li class="tag">FLO model</li>
+              </ul>
+              <div class="slot wide" role="img" aria-label="Figure slot: RAFTS end-to-end schematic">Figure slot · RAFTS schematic<small>Forcing × Landscape × Observation, from satellite scenes to a per-event inundation map.</small></div>
+            </div>
+
+            <!-- 1.2 Satellite inputs -->
+            <div id="rafts-inputs" class="block" data-od-id="rafts-inputs">
+              <div class="block-head"><span class="idx">1.2</span><h3>Satellite inputs</h3><span class="ui">What each sensor contributes</span></div>
+              <p class="body-lg muted" style="max-width: 62ch; margin-bottom: 28px;">Three public data streams, pulled through Google Earth Engine for any chip or bounding-box domain. Each feeds a different term of the FLO model.</p>
+              <div class="grid-3">
+                <div class="datacard" data-od-id="input-sentinel1">
+                  <div class="slot square" role="img" aria-label="Figure slot: Sentinel-1 SAR scene">Figure slot<small>Sentinel-1 SAR backscatter over the study domain, during the event.</small></div>
+                  <h4>Sentinel-1 SAR</h4>
+                  <p>C-band radar sees through cloud and at night, so it captures open water during the event itself. It is the Observation term.</p>
+                  <dl class="specs"><dt>Band</dt><dd>C-band, VV / VH</dd><dt>Resolution</dt><dd>10 m (GRD)</dd><dt>Revisit</dt><dd>6 – 12 days</dd><dt>Role</dt><dd>Observation · water extent</dd></dl>
+                </div>
+                <div class="datacard" data-od-id="input-modis">
+                  <div class="slot square" role="img" aria-label="Figure slot: MODIS composite">Figure slot<small>MODIS surface reflectance or water index for the same window.</small></div>
+                  <h4>MODIS</h4>
+                  <p>Daily optical coverage from Terra and Aqua fills the gaps between radar passes and anchors the landscape state before and after the flood.</p>
+                  <dl class="specs"><dt>Product</dt><dd>Terra / Aqua surface reflectance</dd><dt>Resolution</dt><dd>250 – 500 m</dd><dt>Revisit</dt><dd>Daily</dd><dt>Role</dt><dd>Observation · landscape state</dd></dl>
+                </div>
+                <div class="datacard" data-od-id="input-imerg">
+                  <div class="slot square" role="img" aria-label="Figure slot: IMERG rainfall accumulation">Figure slot<small>IMERG event-total precipitation over the basin.</small></div>
+                  <h4>IMERG precipitation</h4>
+                  <p>Merged satellite rainfall gives the forcing that drives the event, at half-hourly steps that can be accumulated per storm.</p>
+                  <dl class="specs"><dt>Product</dt><dd>GPM IMERG</dd><dt>Resolution</dt><dd>0.1°</dd><dt>Cadence</dt><dd>30 min</dd><dt>Role</dt><dd>Forcing · rainfall</dd></dl>
+                </div>
+              </div>
+            </div>
+
+            <!-- 1.3 Pipeline -->
+            <div id="rafts-pipeline" class="block" data-od-id="rafts-pipeline">
+              <div class="block-head"><span class="idx">1.3</span><h3>Pipeline</h3><span class="ui">Six stages, end to end</span></div>
+              <ol class="stages" aria-label="RAFTS pipeline" data-od-id="rafts-stages">
+                <li class="stage"><span class="idx">01</span><h4>Acquire</h4><p>GEE-mediated data acquisition for a chip or bounding-box domain.</p></li>
+                <li class="stage"><span class="idx">02</span><h4>Mesh</h4><p>Constraint-aware triangulated landscape mesh generation.</p></li>
+                <li class="stage"><span class="idx">03</span><h4>Extent</h4><p>FLO soft-anchor solve for the inundated extent.</p></li>
+                <li class="stage"><span class="idx">04</span><h4>Depth</h4><p>CVWL water-depth estimation over the extent.</p></li>
+                <li class="stage"><span class="idx">05</span><h4>Uncertainty</h4><p>Structured-ensemble uncertainty for every event.</p></li>
+                <li class="stage"><span class="idx">06</span><h4>Report</h4><p>Diagnostic figures and reproducible metric reports.</p></li>
+              </ol>
+              <div style="margin-top: 28px;">
+                <div class="step" data-od-id="step-mesh">
+                  <div><span class="idx">02</span><h4 style="margin-top: 8px;">Landscape mesh</h4><p>The domain is triangulated with constraints that follow rivers, ridges and built edges, so that the extent solve respects real landscape structure instead of a pixel grid.</p>
+                    <dl class="io"><dt>In</dt><dd>Terrain, drainage lines, domain box</dd><dt>Out</dt><dd>Constraint-aware triangulated mesh</dd></dl></div>
+                  <div class="slot" role="img" aria-label="Figure slot: triangulated landscape mesh">Figure slot<small>Mesh over the domain, with constraint edges highlighted.</small></div>
+                </div>
+                <div class="step" data-od-id="step-extent">
+                  <div><span class="idx">03</span><h4 style="margin-top: 8px;">FLO extent solve</h4><p>Forcing, landscape and observation terms are combined in the probabilistic model; soft anchors from SAR water pixels pull the solution toward what was actually seen.</p>
+                    <dl class="io"><dt>In</dt><dd>IMERG forcing, mesh, Sentinel-1 water mask</dd><dt>Out</dt><dd>Per-event inundation probability and extent</dd></dl></div>
+                  <div class="slot" role="img" aria-label="Figure slot: FLO extent solve">Figure slot<small>Inundation probability on the mesh, with SAR anchors overlaid.</small></div>
+                </div>
+                <div class="step" data-od-id="step-depth">
+                  <div><span class="idx">04</span><h4 style="margin-top: 8px;">CVWL water depth</h4><p>Water depth is estimated over the solved extent from the mesh geometry and the water-level constraints along the flood boundary.</p>
+                    <dl class="io"><dt>In</dt><dd>Extent, mesh elevations</dd><dt>Out</dt><dd>Water-depth field</dd></dl></div>
+                  <div class="slot" role="img" aria-label="Figure slot: water-depth map">Figure slot<small>Depth map for the event, with a depth colour bar.</small></div>
+                </div>
+                <div class="step" data-od-id="step-uncertainty">
+                  <div><span class="idx">05</span><h4 style="margin-top: 8px;">Structured ensemble</h4><p>A structured ensemble perturbs the forcing, landscape and observation terms to give uncertainty bands for extent and depth rather than a single map.</p>
+                    <dl class="io"><dt>In</dt><dd>Ensemble members</dd><dt>Out</dt><dd>Extent and depth uncertainty</dd></dl></div>
+                  <div class="slot" role="img" aria-label="Figure slot: ensemble uncertainty">Figure slot<small>Ensemble spread of the inundated extent.</small></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 1.4 Flood events -->
+            <div id="rafts-events" class="block" data-tabs data-od-id="rafts-events">
+              <div class="block-head"><span class="idx">1.4</span><h3>Flood events</h3><span class="ui">Real events, RAFTS results</span></div>
+              <div class="row-between" style="margin-bottom: 24px;">
+                <div class="tabs" role="group" aria-label="Choose a flood event" data-od-id="event-tabs">
+                  <button class="tab" type="button" data-tab-for="event-1" aria-pressed="true">Event 01</button>
+                  <button class="tab" type="button" data-tab-for="event-2" aria-pressed="false">Event 02</button>
+                  <button class="tab" type="button" data-tab-for="event-3" aria-pressed="false">Event 03</button>
+                </div>
+                <span class="ui muted">03 events · results pending</span>
+              </div>
+
+              <div data-tab-panel="event-1" data-od-id="event-1">
+                <dl class="event-meta">
+                  <div><dt>Event</dt><dd class="muted">Event name · to be added</dd></div>
+                  <div><dt>Date</dt><dd class="muted mono">YYYY-MM-DD</dd></div>
+                  <div><dt>Basin · country</dt><dd class="muted">To be added</dd></div>
+                  <div><dt>Sensors</dt><dd>Sentinel-1 · MODIS · IMERG</dd></div>
+                </dl>
+                <div class="triptych">
+                  <div class="slot" role="img" aria-label="Figure slot: Sentinel-1 observation">Figure slot · Observed<small>Sentinel-1 water mask during the event.</small></div>
+                  <div class="slot" role="img" aria-label="Figure slot: RAFTS extent">Figure slot · RAFTS extent<small>Estimated inundation extent on the mesh.</small></div>
+                  <div class="slot" role="img" aria-label="Figure slot: RAFTS depth">Figure slot · RAFTS depth<small>Estimated water depth over the extent.</small></div>
+                </div>
+                <div class="slot wide" style="margin-top: 16px;" role="img" aria-label="Figure slot: uncertainty and rainfall timeline">Figure slot · Uncertainty and rainfall<small>Ensemble spread beside the IMERG rainfall timeline for the event.</small></div>
+                <table class="table" style="margin-top: 24px;" data-od-id="event-1-metrics"><caption class="sr-only">Event 01 · extent and depth metrics</caption>
+                  <thead><tr><th>Metric</th><th>Value</th><th>Note</th></tr></thead>
+                  <tbody>
+                    <tr><td>Critical success index (extent)</td><td class="num muted">—</td><td class="muted">RAFTS extent vs. observed water mask</td></tr>
+                    <tr><td>Probability of detection</td><td class="num muted">—</td><td class="muted">Share of observed water captured</td></tr>
+                    <tr><td>False alarm ratio</td><td class="num muted">—</td><td class="muted">Share of predicted water not observed</td></tr>
+                    <tr><td>Depth RMSE</td><td class="num muted">—</td><td class="muted">Against reference depths where available</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div data-tab-panel="event-2" hidden data-od-id="event-2">
+                <dl class="event-meta">
+                  <div><dt>Event</dt><dd class="muted">Event name · to be added</dd></div>
+                  <div><dt>Date</dt><dd class="muted mono">YYYY-MM-DD</dd></div>
+                  <div><dt>Basin · country</dt><dd class="muted">To be added</dd></div>
+                  <div><dt>Sensors</dt><dd>Sentinel-1 · MODIS · IMERG</dd></div>
+                </dl>
+                <div class="triptych">
+                  <div class="slot" role="img" aria-label="Figure slot: Sentinel-1 observation">Figure slot · Observed<small>Sentinel-1 water mask during the event.</small></div>
+                  <div class="slot" role="img" aria-label="Figure slot: RAFTS extent">Figure slot · RAFTS extent<small>Estimated inundation extent on the mesh.</small></div>
+                  <div class="slot" role="img" aria-label="Figure slot: RAFTS depth">Figure slot · RAFTS depth<small>Estimated water depth over the extent.</small></div>
+                </div>
+                <div class="slot wide" style="margin-top: 16px;" role="img" aria-label="Figure slot: uncertainty and rainfall timeline">Figure slot · Uncertainty and rainfall<small>Ensemble spread beside the IMERG rainfall timeline for the event.</small></div>
+                <table class="table" style="margin-top: 24px;" data-od-id="event-2-metrics"><caption class="sr-only">Event 02 · extent and depth metrics</caption>
+                  <thead><tr><th>Metric</th><th>Value</th><th>Note</th></tr></thead>
+                  <tbody>
+                    <tr><td>Critical success index (extent)</td><td class="num muted">—</td><td class="muted">RAFTS extent vs. observed water mask</td></tr>
+                    <tr><td>Probability of detection</td><td class="num muted">—</td><td class="muted">Share of observed water captured</td></tr>
+                    <tr><td>False alarm ratio</td><td class="num muted">—</td><td class="muted">Share of predicted water not observed</td></tr>
+                    <tr><td>Depth RMSE</td><td class="num muted">—</td><td class="muted">Against reference depths where available</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div data-tab-panel="event-3" hidden data-od-id="event-3">
+                <dl class="event-meta">
+                  <div><dt>Event</dt><dd class="muted">Event name · to be added</dd></div>
+                  <div><dt>Date</dt><dd class="muted mono">YYYY-MM-DD</dd></div>
+                  <div><dt>Basin · country</dt><dd class="muted">To be added</dd></div>
+                  <div><dt>Sensors</dt><dd>Sentinel-1 · MODIS · IMERG</dd></div>
+                </dl>
+                <div class="triptych">
+                  <div class="slot" role="img" aria-label="Figure slot: Sentinel-1 observation">Figure slot · Observed<small>Sentinel-1 water mask during the event.</small></div>
+                  <div class="slot" role="img" aria-label="Figure slot: RAFTS extent">Figure slot · RAFTS extent<small>Estimated inundation extent on the mesh.</small></div>
+                  <div class="slot" role="img" aria-label="Figure slot: RAFTS depth">Figure slot · RAFTS depth<small>Estimated water depth over the extent.</small></div>
+                </div>
+                <div class="slot wide" style="margin-top: 16px;" role="img" aria-label="Figure slot: uncertainty and rainfall timeline">Figure slot · Uncertainty and rainfall<small>Ensemble spread beside the IMERG rainfall timeline for the event.</small></div>
+                <table class="table" style="margin-top: 24px;" data-od-id="event-3-metrics"><caption class="sr-only">Event 03 · extent and depth metrics</caption>
+                  <thead><tr><th>Metric</th><th>Value</th><th>Note</th></tr></thead>
+                  <tbody>
+                    <tr><td>Critical success index (extent)</td><td class="num muted">—</td><td class="muted">RAFTS extent vs. observed water mask</td></tr>
+                    <tr><td>Probability of detection</td><td class="num muted">—</td><td class="muted">Share of observed water captured</td></tr>
+                    <tr><td>False alarm ratio</td><td class="num muted">—</td><td class="muted">Share of predicted water not observed</td></tr>
+                    <tr><td>Depth RMSE</td><td class="num muted">—</td><td class="muted">Against reference depths where available</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- 1.5 Outputs -->
+            <div id="rafts-outputs" class="block" data-od-id="rafts-outputs">
+              <div class="block-head"><span class="idx">1.5</span><h3>Outputs</h3><span class="ui">What a run emits</span></div>
+              <div class="split-even">
+                <dl class="dl">
+                  <div><dt>Extent</dt><dd>Per-event inundation extent on the landscape mesh, with probability</dd></div>
+                  <div><dt>Depth</dt><dd>Water-depth field over the inundated extent</dd></div>
+                  <div><dt>Uncertainty</dt><dd>Structured-ensemble bands for extent and depth</dd></div>
+                  <div><dt>Figures</dt><dd>Diagnostic figures for every stage of the run</dd></div>
+                  <div><dt>Reports</dt><dd>Reproducible metric reports per event and domain</dd></div>
+                </dl>
+                <div class="slot tall" role="img" aria-label="Figure slot: sample metric report">Figure slot · Sample report<small>One page of a reproducible metric report for a single event.</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="quantum-ml" data-kind="current" data-od-id="quantum-ml">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="idx">02</span>
+          <span class="status">In progress · PhD</span>
+          <span class="ui muted">CHRS · UC Irvine · 2025 –</span>
+        </div>
+        <div class="split">
+          <div>
+            <h2 style="font-size: clamp(24px, 2.4vw, 34px);" data-od-id="quantum-title">Quantum Machine Learning in Hydrology</h2>
+            <ul class="tags" style="margin-top: 20px;"><li class="tag">Quantum ML</li><li class="tag">Hydrology</li></ul>
+          </div>
+          <p class="body-lg muted">A second doctoral thread at CHRS alongside RAFTS, exploring quantum machine learning for hydrological problems. Results will be posted here as they are ready to share.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="archive" data-kind="archive" data-nocount data-od-id="archive-head" style="padding-bottom: 0;">
+      <div class="wrap sec-head" style="margin-bottom: clamp(28px, 4vw, 56px);">
+        <span class="idx">03</span>
+        <h2>Archive</h2>
+        <span class="ui muted">Yonsei University · Hydrology &amp; Eco-climate Lab · 2021 – 2025</span>
+      </div>
+    </section>
+
+    <article class="project" id="clm5-withdrawals" data-kind="archive" data-od-id="project-clm5">
+      <div class="wrap split">
+        <div class="sticky">
+          <span class="idx">A1</span>
+          <h3 style="font-size: clamp(24px, 2.4vw, 34px); margin-top: 12px;">Incorporating Sectoral Groundwater Withdrawals in CLM5</h3>
+          <ul class="tags" style="margin-top: 20px;"><li class="tag">Land-surface model</li><li class="tag">CLM5</li><li class="tag">AGU24</li></ul>
+          <p class="muted" style="margin-top: 20px; font-size: 15px; max-width: 44ch;">Integrates agricultural, industrial and domestic groundwater withdrawals into the Community Land Model (CLM5) to sharpen global water-resource assessments. The work builds the base framework, selects sector-specific parameters, and shows where withdrawals drive groundwater recharge and depletion, which supports earlier warning of shortages and better planning for sustainable use.</p>
+          <div class="project-links">
+            <a class="link" href="https://github.com/HYDRO-CHRIS-LEE/CESM_SECTORAL" target="_blank" rel="noopener">Code on GitHub</a>
+            <a class="link" href="https://1drv.ms/b/c/f285a1a56c2ee09d/ETBsfsLu7gdImhT4UWbmtA0BpZmqhNZdyb6ndD7HlPVRcw?e=e7WG0D" target="_blank" rel="noopener">AGU24 poster</a>
+          </div>
+        </div>
+        <div class="figgrid">
+          <figure class="fig fig-plot"><img src="assets/img/rsch1_1.png" width="1600" height="1228" alt="Schematic of sectoral groundwater withdrawals inside CLM5" data-lightbox data-caption="Sectoral groundwater withdrawal scheme inside CLM5"><figcaption>Fig. 1 · Withdrawal scheme in CLM5</figcaption></figure>
+          <figure class="fig fig-plot"><img src="assets/img/rsch1_2.png" width="1430" height="1600" alt="Global maps of sectoral water withdrawal results" data-lightbox data-caption="Global sectoral water-withdrawal results"><figcaption>Fig. 2 · Global sectoral withdrawals</figcaption></figure>
+        </div>
+      </div>
+    </article>
+
+    <article class="project" id="gnn-streamflow" data-kind="archive" data-od-id="project-gnn">
+      <div class="wrap split">
+        <div class="sticky">
+          <span class="idx">A2</span>
+          <h3 style="font-size: clamp(24px, 2.4vw, 34px); margin-top: 12px;">Improving Streamflow Prediction with Graph Neural Networks</h3>
+          <ul class="tags" style="margin-top: 20px;"><li class="tag">Machine learning</li><li class="tag">GNN</li><li class="tag">AGU24</li></ul>
+          <p class="muted" style="margin-top: 20px; font-size: 15px; max-width: 44ch;">Applies graph neural networks such as T-GCN, ASTGCN and Graph WaveNet to predict streamflow in regions shaped by complex hydrological interactions. Box plots compare each model's accuracy, and performance improves moving downstream through the river network, which helps flood forecasting and water-resource management. A related article on river-network information in Graph WaveNet and entity-aware LSTM models is in press at the Journal of Hydrology.</p>
+          <div class="project-links">
+            <a class="link" href="https://1drv.ms/b/c/f285a1a56c2ee09d/EcyQuVsBgWVOqH2vvQgDd80BbdksYvXl8YhznrS2L1VGbg?e=CUoxQz" target="_blank" rel="noopener">AGU24 poster</a>
+            <a class="link" href="publications.html">Journal article</a>
+          </div>
+        </div>
+        <div class="figgrid">
+          <figure class="fig fig-plot"><img src="assets/img/rsch2_1.png" width="1600" height="1196" alt="Box plot comparing GNN model performance" data-lightbox data-caption="GNN performance by model"><figcaption>Fig. 1 · Performance by model</figcaption></figure>
+          <figure class="fig fig-plot"><img src="assets/img/rsch2_2.png" width="1600" height="766" alt="Performance variation in downstream areas of the river network" data-lightbox data-caption="Performance variation moving downstream"><figcaption>Fig. 2 · Downstream variation</figcaption></figure>
+        </div>
+      </div>
+    </article>
+
+    <article class="project" id="adjacency-matrices" data-kind="archive" data-od-id="project-adjacency">
+      <div class="wrap split">
+        <div class="sticky">
+          <span class="idx">A3</span>
+          <h3 style="font-size: clamp(24px, 2.4vw, 34px); margin-top: 12px;">Automating Hydrologically-Informed Adjacency Matrices in ArcGIS</h3>
+          <ul class="tags" style="margin-top: 20px;"><li class="tag">Tooling</li><li class="tag">ArcGIS</li></ul>
+          <p class="muted" style="margin-top: 20px; font-size: 15px; max-width: 44ch;">Automates the generation of hydrologically informed adjacency matrices in ArcGIS, capturing direct flow connections and upstream–downstream relationships between water bodies and drainage networks. The tool replaces hours of manual matrix building and feeds the graph models above.</p>
+          <div class="project-links">
+            <a class="link" href="https://github.com/HYDRO-CHRIS-LEE/Hydrological-Adjacency-Matrix/" target="_blank" rel="noopener">Code on GitHub</a>
+            <a class="link" href="https://1drv.ms/b/c/f285a1a56c2ee09d/EcyQuVsBgWVOqH2vvQgDd80BbdksYvXl8YhznrS2L1VGbg?e=CUoxQz" target="_blank" rel="noopener">AGU24 poster</a>
+          </div>
+        </div>
+        <div class="figgrid">
+          <figure class="fig fig-plot"><img src="assets/img/rsch3_1.png" width="1600" height="1259" alt="Schematic of adjacency matrix types used in hydrology" data-lightbox data-caption="Types of hydrological adjacency matrices"><figcaption>Fig. 1 · Adjacency matrix types</figcaption></figure>
+          <figure class="fig"><video controls preload="metadata" width="1920" height="1080" aria-label="Screen recording of the automated adjacency matrix workflow in ArcGIS"><source src="assets/img/adjacency-demo.mp4" type="video/mp4">Your browser does not support video.</video><figcaption>Video · Automation walkthrough</figcaption></figure>
+        </div>
+      </div>
+    </article>
+
+    <article class="project" id="weather-shocks-gdp" data-kind="archive" data-od-id="project-gdp">
+      <div class="wrap split">
+        <div class="sticky">
+          <span class="idx">A4</span>
+          <h3 style="font-size: clamp(24px, 2.4vw, 34px); margin-top: 12px;">Weather Shocks and Real GDP via Local Projection</h3>
+          <ul class="tags" style="margin-top: 20px;"><li class="tag">Climate economics</li><li class="tag">Local projection</li></ul>
+          <p class="muted" style="margin-top: 20px; font-size: 15px; max-width: 44ch;">Measures how temperature and precipitation shocks change real GDP using a local projection model. Impulse responses for countries including South Korea and France show how a 10% shock propagates through growth over time, with confidence intervals marking significance, to inform climate-adaptation strategy.</p>
+          <div class="project-links">
+            <a class="link" href="https://1drv.ms/b/s!Ap3gLmyloYXyhK16xo_SktkpSBKGpw?e=yOfcUS" target="_blank" rel="noopener">Read the report</a>
+          </div>
+        </div>
+        <div class="figgrid">
+          <figure class="fig fig-plot"><img src="assets/img/rsch4_1.png" width="1600" height="740" alt="Local projection model equation" data-lightbox data-caption="Local projection specification"><figcaption>Fig. 1 · Specification</figcaption></figure>
+          <figure class="fig fig-plot"><img src="assets/img/rsch4_2.png" width="1600" height="1436" alt="Impulse response graphs of real GDP to weather shocks" data-lightbox data-caption="Impulse responses of real GDP to temperature and precipitation shocks"><figcaption>Fig. 2 · Impulse responses</figcaption></figure>
+        </div>
+      </div>
+    </article>
+
+    <section class="section" id="more-archive" data-kind="archive" data-nocount data-od-id="more-archive">
+      <div class="wrap">
+        <div class="sec-head"><span class="idx">04</span><h2>More from the archive</h2><span class="ui muted">Thesis and undergraduate research</span></div>
+        <div class="log">
+          <article class="log-row" data-kind="archive" data-od-id="archive-thesis">
+            <span class="mono muted">2025</span>
+            <div><h3>Two-dimensional Global Water Stress Assessment using CLM5</h3><p>Master's thesis at Yonsei University, advised by Prof. Yeonjoo Kim. HuWaSI, a human-centric global water-stress index built on CLM5; Best Presentation Award at the 2025 KWRA Annual Meeting. Journal article in preparation.</p></div>
+            <span class="pull ui muted">M.S. thesis</span>
+          </article>
+          <article class="log-row" data-kind="archive" data-od-id="archive-dam-inflow">
+            <span class="mono muted">2021 – 22</span>
+            <div><h3>Dam Inflow Prediction with an LSTM-s2s Model and Luong Attention</h3><p>Undergraduate research on the Soyang River Dam, published in the Journal of Korea Water Resources Association (2022) and presented at the 2023 KWRA Annual Meeting.</p></div>
+            <span class="pull ui muted">Undergraduate</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="funded-projects" data-kind="archive" data-nocount data-od-id="funded-projects">
+      <div class="wrap">
+        <div class="sec-head"><span class="idx">05</span><h2>Funded projects</h2><span class="ui muted">Graduate researcher · Yonsei University</span></div>
+        <div class="log">
+          <article class="log-row" data-od-id="funded-keiti">
+            <span class="mono muted">2023 – 26</span>
+            <div><h3>Optimal flood response and effect analysis reflecting watershed characteristics</h3><p>Korea Environmental Industry and Technology Institute (KEITI).</p></div>
+            <span class="pull ui muted">KEITI</span>
+          </article>
+          <article class="log-row" data-od-id="funded-nrf-drought">
+            <span class="mono muted">2022 – 24</span>
+            <div><h3>Ecohydrological drought prediction and drought impacts over the Korean Peninsula and Asia</h3><p>Machine learning and land-surface models. National Research Foundation of Korea (NRF).</p></div>
+            <span class="pull ui muted">NRF</span>
+          </article>
+          <article class="log-row" data-od-id="funded-nrf-arctic">
+            <span class="mono muted">2020 – 24</span>
+            <div><h3>Prediction of arctic fire under climate change</h3><p>Machine learning and a terrestrial ecosystem model. National Research Foundation of Korea (NRF) / Ministry of Education.</p></div>
+            <span class="pull ui muted">NRF · MoE</span>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pagefoot" data-od-id="footer">
+    <div class="wrap">
+      <span class="ui muted">© 2026 Chris Lee</span>
+      <nav class="foot-links" aria-label="Elsewhere">
+        <a href="mailto:CHRIS.LEE@UCI.EDU">Email</a>
+        <a href="https://github.com/HYDRO-CHRIS-LEE/" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/종혁-이-70801713b/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://scholar.google.com/citations?user=217wzTQAAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar</a>
+        <a href="CV_Jonghyeok_LEE.pdf" target="_blank" rel="noopener">CV</a>
+      </nav>
+      <span class="mono muted foot-right">33.6405° N, 117.8443° W</span>
+    </div>
+  </footer>
+  <script src="assets/site.js"></script>
+</body>
+</html>

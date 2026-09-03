@@ -1,437 +1,171 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <!-- Metadata of the Webpage -->
-    <!-- Character-set Metadata -->
-    <meta charset="utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <!-- Viewport Metadata -->
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- Description Metadata-->
-    <meta name="description" content="Portfolio Website" />
-    <!-- Author Metadata -->
-    <meta name="author" content="Jonghyeok Lee" />
-    <!-- Keyword Metadata -->
-    <meta
-      name="keywords"
-      content="Aditya Singh, Aditya Vikram Singh, Aditya Vikram Singh DPS,
-        Aditya Vikram Singh DPSRKP, Aditya Vikram Singh UMass, Aditya Vikram
-        Singh UMass Amherst, Aditya Vikram Singh New Delhi, Aditya Vikram
-        Singh Amherst, Aditya Vikram Singh ISSDC, Aditya Vikram Singh NASA,
-        Aditya Vikram Singh, Aditya Vikram Singh Website, Aditya V Singh"
-    />
-    <!-- Webpage Logo -->
-    <link rel="shortcut icon" href="./assets/img/favicon.ico" />
-    <!-- Webpage Title -->
-    <title>Jonghyeok Lee's Portfolio</title>
-
-    <!-- Import CSS: Main Stylesheet -->
-    <link rel="stylesheet" href="./assets/css/main.css" />
-    <!-- Open Graph Metadata -->
-    <meta property="og:title" content="Jonghyeok Lee's Portfolio" />
-    <meta property="og:description" content="A hydrologist with a focus on water resource management and economic analysis." />
-    <meta property="og:image" content="./assets/img/jpg/Picture-Me.jpg" />
-    <meta property="og:url" content="https://hydro-chris-lee.github.io" />
-    <meta property="og:type" content="website" />
-  </head>
-
-  <body>
-    <div id="particles-js">
-      <div class="header">
-        <h1>
-          <span class="site-title">LEE JongHyeok</span>
-          <span class="site-description">A Hydrologist with Economic Insight</span>
-          <span class="agu-invite">Please drop by to see my AGU24 presentations!</span>
-        </h1>
-        <ol class="agu-sessions">
-          <li>Mon, 1:40PM~ 9th Dec H13O-1199 Enhancing CLM5.0 with Sectoral Water Withdrawals: Analysis of Withdrawal Impacts</li>
-          <li>Fri, 8:40AM~ 13th Dec H11T-0991 Assessing Streamflow Prediction Performance of GNNs Informed by Hydrological Distances in Watershed Networks</li>
-        </ol>
-
-        <div class="header-icons">
-          <a aria-label="My LinkedIn Profile" target="_blank" href="https://www.linkedin.com/in/종혁-이-70801713b/">
-            <i class="icon fa fa-linkedin" aria-hidden="true"></i>
-          </a>
-          <a aria-label="My Github Profile" target="_blank" href="https://github.com/HYDRO-CHRIS-LEE/">
-            <i class="icon fa fa-github-alt" aria-hidden="true"></i>
-          </a>
-          <a aria-label="My Résumé" target="_blank" href="https://1drv.ms/b/s!Ap3gLmyloYXyhJhIX5aKnnQmmS7k1w?e=Lb37xv">
-            <i class="icon fa fa fa-file-pdf-o" aria-hidden="true"></i>
-          </a>
-          <a aria-label="Send Email" href="mailto:HYDRO.CHRIS.LEE@gmail.com" target="_blank"
-            ><i class="icon fa fa-envelope"></i
-          ></a>
-        </div>
-        <div class="header-links">
-          <a class="link" href="#about" data-scroll>About Me</a>
-          <a class="link" href="#projects" data-scroll>Projects</a>
-        </div>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chris Lee · Hydrology, RAFTS, UC Irvine</title>
+  <meta name="description" content="Chris Lee is a PhD student at the Center for Hydrometeorology & Remote Sensing (CHRS), UC Irvine, building RAFTS: satellite-based per-event flood estimation for ungauged basins.">
+  <link rel="icon" href="assets/img/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  <script>try{if(localStorage.getItem('jl-theme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="topnav" data-od-id="topnav">
+    <div class="wrap">
+      <a class="logo" href="index.html" data-od-id="nav-logo"><span class="logo-mark" aria-hidden="true"></span>Chris Lee</a>
+      <nav class="navlinks" aria-label="Primary">
+        <a class="navlink" href="index.html" aria-current="page">Home</a>
+        <a class="navlink" href="research.html">Research</a>
+        <a class="navlink" href="publications.html">Publications</a>
+        <a class="navlink" href="moments.html">Moments</a>
+      </nav>
+      <div class="navright">
+        <span class="clock">Irvine — CA · <span data-clock>--:--</span></span>
+        <button class="toggle" type="button" data-theme-toggle aria-label="Toggle light and dark theme"><span class="toggle-track"><span class="toggle-handle"></span></span><span class="toggle-label" data-theme-label>Light</span></button>
+        <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
       </div>
-      <a class="down" href="#about" data-scroll><i class="icon fa fa-chevron-down" aria-hidden="true"></i></a>
     </div>
+  </header>
+  <div class="mobile-menu" data-od-id="mobile-menu">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="research.html">Research</a>
+    <a href="publications.html">Publications</a>
+    <a href="moments.html">Moments</a>
+  </div>
 
-    <!-- About Section -->
-    <section id="about">
-      <!-- User Introduction-->
-      <div class="user-details">
-        <h1>My Story</h1>
-        <picture>
-          <source
-            type="image/webp"
-            srcset="./assets/img/webp/Picture-Me.webp"
-            alt="Professional Me"
-            width="20%"
-            style="border-radius: 50%"
-          />
-          <img
-            src="./assets/img/jpg/Picture-Me.jpg"
-            alt="Professional Me"
-            width="20%"
-            style="border-radius: 50%"
-          />
-        </picture>
-        <p>
-          I am Jonghyeok Lee, a dedicated hydrologist with a strong background in Civil and Environmental Engineering and Economics. 
-          My research bridges the gap between hydrological modeling and economic analysis, focusing on how human activities impact water resources. 
-          By developing innovative solutions such as enhancing global water resource assessments with CLM5 and improving streamflow predictions using Graph Neural Networks, 
-          I aim to build comprehensive, explainable models that address both environmental and economic challenges. 
-        </p>
+  <main id="content">
+    <section class="hero wrap" data-od-id="hero">
+      <p class="eyebrow">PhD Student · Center for Hydrometeorology &amp; Remote Sensing (CHRS) · UC Irvine</p>
+      <h1 data-od-id="hero-headline">Rainfall to flood, seen from <em class="flourish">satellites</em>.</h1>
+      <div class="hero-sub">
+        <p class="lead" data-od-id="hero-lead">I build RAFTS: per-event flood maps for ungauged basins, fused from Sentinel-1 SAR, MODIS and IMERG rainfall through a probabilistic landscape model.</p>
+        <div class="btn-group" data-od-id="hero-cta">
+          <a class="btn btn-primary" href="research.html#rafts">See RAFTS</a>
+          <a class="btn btn-secondary" href="#about">About me</a>
+        </div>
       </div>
+      <div class="hero-foot">
+        <span class="status">Now · RAFTS in progress</span>
+        <span class="ui muted">Advisor · Prof. Amir AghaKouchak · Civil &amp; Environmental Engineering, UC Irvine</span>
+        <span class="ui muted">Scroll ↓</span>
+      </div>
+    </section>
 
-      <!-- User Specifics -->
-      <div class="user">
-        <!-- Technology Stack #1: Land-Surface Modeling -->
-        <div class="tech">
-          <h2>Land-Surface Model</h2>
-          <img src="./assets/img/jpg/clm.hydrologic.processes.png" alt="CLM Hydrologic Processes" style="width:300px; height:auto;">
-          <p>I work on the Community Land Model(CLM5), with a particular focus on hydrology and water resource processes.</p>
+    <section class="section" id="about" data-od-id="about">
+      <div class="wrap split">
+        <div class="sticky">
+          <span class="idx">01</span>
+          <h2 style="margin-top: 12px;">About</h2>
+          <figure class="fig" style="max-width: 420px; margin-top: 28px;" data-od-id="portrait">
+            <img src="assets/img/portrait.jpg" width="1200" height="1187" alt="Portrait of Chris Lee">
+            <figcaption>Chris Lee</figcaption>
+          </figure>
         </div>
-
-        <!-- Technology Stack #2: Machine Learning -->
-        <div class="tech">
-          <h2>Machine Learning</h2>
-          <img src="./assets/img/jpg/LSTM_ASTGCN.png" alt="LSTM and ASTGCN" style="width:300px; height:auto;">
-          <p>I apply machine learning techniques, particularly graph neural networks, to improve streamflow prediction by incorporating hydrological insights.</p>
-        </div>
-
-        <!-- Technology Stack #3: Programming -->
-        <div class="tech">
-          <h2>Programming</h2>
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original-wordmark.svg" style="width:100px; height:auto;" alt="Python"/>
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fortran/fortran-original.svg" style="width:100px; height:auto;" alt="Fortran"/>
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg" style="width:100px; height:auto;" alt="Linux" />
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/r/r-original.svg" style="width:100px; height:auto;" alt="R" />
-          <p>I utilize a variety of programming languages and tools for scientific computing, model development, and data analysis, using a Linux server environment.</p>
+        <div class="prose body-lg" data-od-id="bio">
+          <p>I'm Chris Lee, a PhD student in Civil and Environmental Engineering at the University of California, Irvine, working with Prof. Amir AghaKouchak at the Center for Hydrometeorology &amp; Remote Sensing (CHRS).</p>
+          <p>I trained at Yonsei University, where I finished a B.S. in Civil and Environmental Engineering summa cum laude with a dual major in Economics, then a master's on two-dimensional global water-stress assessment with CLM5 under Prof. Yeonjoo Kim. In between, I served as a KATUSA with the U.S. Army in Dongducheon.</p>
+          <p>My research keeps asking how people change water and how water changes people. Right now that means global flood monitoring from satellites, geo foundation models, and the human side of hydrology, built into models that are comprehensive and explainable.</p>
+          <div class="btn-group" style="margin-top: 32px;" data-od-id="about-cta">
+            <a class="btn btn-secondary" href="CV_Jonghyeok_LEE.pdf" target="_blank" rel="noopener">Read my CV</a>
+            <a class="btn btn-ghost btn-arrow" href="publications.html">Publications</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects" style="margin-bottom: 150px;">
-      <div class="user-details">
-        <h1>Featured Projects</h1>
-      </div>
-    
-      <!-- User Project #1: Incorporating sectoral groundwater withdrawals in CLM5 -->
-      <div class="user-projects" style="margin-bottom: 150px;">
-        <div class="images-right">
-          <picture style="margin-right: 20px;">
-            <img alt="Sectoral Groundwater Withdrawals in CLM5 - Schematic" src="./assets/img/jpg/rsch1_1.png" />
-            <img alt="Global Sectoral Water Withdrawal Results" src="./assets/img/jpg/rsch1_2.png" style="margin-top: 20px;" />
-          </picture>
+    <section class="section" data-od-id="now">
+      <div class="wrap split">
+        <div class="sticky">
+          <span class="idx">02</span>
+          <h2 style="margin-top: 12px;">Now</h2>
+          <p class="muted" style="margin-top: 16px; max-width: 34ch;">Doctoral research at CHRS, University of California, Irvine, since September 2025.</p>
         </div>
-        <div class="contents" style="text-align: center">
-          <h3>Incorporating Sectoral Groundwater Withdrawals in CLM5</h3>
-          <p style="text-align: justify">
-            This project integrates sectoral groundwater withdrawals into the Community Land Model (CLM5) to improve water resource assessments. The project involves developing a base framework for the model and selecting appropriate parameters for different sectors, such as agriculture, industry, and domestic use. The global sectoral water withdrawal results demonstrate how withdrawals affect groundwater recharge and depletion in various regions. This model enhancement allows for more accurate prediction of water shortages and better policy planning for sustainable water use.
-          </p>
-          <a class="project-link" target="_blank" href="https://github.com/HYDRO-CHRIS-LEE/CESM_SECTORAL">Codes!</a>
-          <a class="project-link" target="_blank" href="https://1drv.ms/b/c/f285a1a56c2ee09d/ETBsfsLu7gdImhT4UWbmtA0BpZmqhNZdyb6ndD7HlPVRcw?e=e7WG0D">AGU24 Poster!</a>
-        </div>
-      </div>
-    
-      <!-- User Project #2: Improving streamflow prediction with graph neural network -->
-      <div class="user-projects" style="margin-bottom: 150px;">
-        <div class="images-left">
-          <picture style="margin-right: 20px;">
-            <img alt="GNN Performance Box Plot" src="./assets/img/jpg/rsch2_1.png" />
-            <img alt="Performance Variation in Downstream Areas" src="./assets/img/jpg/rsch2_2.png" style="margin-top: 20px;" />
-          </picture>
-        </div>
-        <div class="contents-right" style="text-align: center">
-          <h3>Improving Streamflow Prediction with Graph Neural Network</h3>
-          <p style="text-align: justify">
-            In this project, various graph neural network (GNN) models such as T-GCN, ASTGCN, and Graph WaveNet were applied to predict streamflow more accurately, particularly in regions affected by complex hydrological interactions. The performance box plot illustrates the efficiency of each model in terms of accuracy, and the second image shows how model performance improves as we move downstream in river networks. This approach allows for better flood forecasting and water resource management by utilizing the power of machine learning to capture intricate relationships between hydrological variables and streamflow.
-          </p>
-          <a class="project-link" target="_blank" href="https://1drv.ms/b/c/f285a1a56c2ee09d/EcyQuVsBgWVOqH2vvQgDd80BbdksYvXl8YhznrS2L1VGbg?e=CUoxQz">AGU24 Poster!</a>
-        </div>
-      </div>
-    
-      <!-- User Project #3: Automating hydrologically-informed adjacency matrices in ArcGIS -->
-      <div class="user-projects" style="margin-bottom: 150px;">
-        <div class="images-right">
-          <picture style="margin-right: 20px;">
-            <img alt="Schematic of Adjacency Matrices" src="./assets/img/jpg/rsch3_1.png" />
-            <video controls width="450" style="margin-top: 20px;">
-              <source src="./assets/img/jpg/rsch3_2.mp4" type="video/mp4" />
-              Your browser does not support the video tag.
-            </video>
-          </picture>
-        </div>
-        <div class="contents" style="text-align: center">
-          <h3>Automating Hydrologically-Informed Adjacency Matrices in ArcGIS</h3>
-          <p style="text-align: justify">
-            This project automates the generation of hydrologically-informed adjacency matrices in ArcGIS, a critical task for analyzing the spatial relationships between water bodies and drainage networks. The schematic diagram illustrates different types of adjacency matrices used in hydrology, such as direct flow connections and upstream-downstream relationships. The accompanying video demonstrates the automated process, which significantly reduces the time and effort required to create these matrices manually. This tool is essential for enhancing hydrological models and improving decision-making in water resource management.
-          </p>
-          <a class="project-link" target="_blank" href="https://github.com/HYDRO-CHRIS-LEE/Hydrological-Adjacency-Matrix/">Codes!</a>
-          <a class="project-link" target="_blank" href="https://1drv.ms/b/c/f285a1a56c2ee09d/EcyQuVsBgWVOqH2vvQgDd80BbdksYvXl8YhznrS2L1VGbg?e=CUoxQz">AGU24 Poster!</a>
-        </div>
-      </div>
-    
-      <!-- User Project #4: Measuring the effects of changes in real GDP caused by weather shocks using local projection -->
-      <div class="user-projects" style="margin-bottom: 150px;">
-        <div class="images-left">
-          <picture style="margin-right: 20px;">
-            <img alt="Equation of Local Projection" src="./assets/img/jpg/rsch4_1.png" />
-            <img alt="Results: Effects of Weather Shocks on Real GDP" src="./assets/img/jpg/rsch4_2.png" style="margin-top: 20px;" />
-          </picture>
-        </div>
-        <div class="contents-right" style="text-align: center">
-          <h3>Measuring the Effects of Changes in Real GDP Caused by Weather Shocks</h3>
-          <p style="text-align: justify">
-            This project investigates the economic impact of weather shocks, such as changes in temperature and precipitation, on real GDP using a local projection model. The equations and impulse response graphs display how a 10% increase in weather shocks can influence GDP for different countries, including South Korea and France. The results show how temperature and precipitation shocks affect economic growth over time, with confidence intervals highlighting the significance of these effects. This analysis helps in understanding the vulnerability of economies to climate change and guiding adaptation strategies.
-          </p>
-          <a class="project-link" target="_blank" href="https://1drv.ms/b/s!Ap3gLmyloYXyhK16xo_SktkpSBKGpw?e=yOfcUS">Check it out!</a>
+        <div class="stack" style="--stack: 28px;">
+          <p class="eyebrow">RAFTS · Rainfall-to-Flood Translator from Satellites</p>
+          <p class="body-lg">RAFTS estimates per-event surface-water inundation in ungauged basins by fusing satellite observations with a triangulated landscape mesh and the Forcing × Landscape × Observation (FLO) probabilistic model. It runs end-to-end per chip or bounding-box domain and emits diagnostic figures plus reproducible metric reports.</p>
+          <ul class="tags" aria-label="Inputs and components">
+            <li class="tag">Sentinel-1 SAR</li>
+            <li class="tag">MODIS</li>
+            <li class="tag">IMERG precipitation</li>
+            <li class="tag">Landscape mesh</li>
+            <li class="tag">FLO model</li>
+          </ul>
+          <ol class="stages" aria-label="RAFTS pipeline" data-od-id="pipeline">
+            <li class="stage"><span class="idx">01</span><h3>Acquire</h3><p>GEE-mediated data acquisition for a chip or bounding-box domain.</p></li>
+            <li class="stage"><span class="idx">02</span><h3>Mesh</h3><p>Constraint-aware triangulated landscape mesh generation.</p></li>
+            <li class="stage"><span class="idx">03</span><h3>Extent</h3><p>FLO soft-anchor solve for the inundated extent.</p></li>
+            <li class="stage"><span class="idx">04</span><h3>Depth</h3><p>CVWL water-depth estimation over the extent.</p></li>
+            <li class="stage"><span class="idx">05</span><h3>Uncertainty</h3><p>Structured-ensemble uncertainty for every event.</p></li>
+            <li class="stage"><span class="idx">06</span><h3>Report</h3><p>Diagnostic figures and reproducible metric reports.</p></li>
+          </ol>
+          <div><a class="btn btn-ghost btn-arrow" href="research.html#rafts" data-od-id="now-link">Read about RAFTS</a></div>
         </div>
       </div>
     </section>
 
-    <!-- Happy Moments Section -->
-    <section id="happy-moments" style="margin-bottom: 50px;">
-      <div class="user-details">
-        <h1>Happy Moments</h1>
-      </div>
-      <div class="gallery">
-        <!-- Gallery Item 1 -->
-        <div class="gallery-item">
-          <img src="./assets/img/jpg/happy1.jpeg" alt="Happy Moment 1" class="gallery-img" onclick="openLightbox();setCurrentSlide(1)">
-          <p class="gallery-description">Prof. Dan Li at Boston Univ. visited the lab for a seminar talk and research discussions!</p>
+    <section class="section" data-od-id="archive">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="idx">03</span>
+          <h2>Archive</h2>
+          <span class="ui">Yonsei · 2021 – 2025</span>
         </div>
-        <!-- Gallery Item 2 -->
-        <div class="gallery-item">
-          <img src="./assets/img/jpg/happy2.jpeg" alt="Happy Moment 2" class="gallery-img" onclick="openLightbox();setCurrentSlide(2)">
-          <p class="gallery-description">I attended the HydroML 2024 Symposium in Richland, WA, USA, organized by the Pacific Northwest National Lab (PNNL).</p>
-        </div>
-        <!-- Gallery Item 3 -->
-        <div class="gallery-item">
-          <img src="./assets/img/jpg/happy3.jpeg" alt="Happy Moment 3" class="gallery-img" onclick="openLightbox();setCurrentSlide(3)">
-          <p class="gallery-description">I attended the KWRA annual meeting in Jeju, and won the Best Presentation Award.</p>
-        </div>
-        <!-- Gallery Item 4 -->
-        <div class="gallery-item">
-          <img src="./assets/img/jpg/happy4.jpeg" alt="Happy Moment 4" class="gallery-img" onclick="openLightbox();setCurrentSlide(4)">
-          <p class="gallery-description">I presented IAHR YPN to IAHR president, Philippe Gourbesville, as an ambassador in Yonsei University YPN.</p>
-        </div>
-        <!-- Gallery Item 5 -->
-        <div class="gallery-item">
-          <img src="./assets/img/jpg/happy5.JPG" alt="Happy Moment 5" class="gallery-img" onclick="openLightbox();setCurrentSlide(5)">
-          <p class="gallery-description">I've been spending my weekends eating Korean BBQ with my US military friends.</p>
-        </div>
-        <!-- Gallery Item 6 -->
-        <div class="gallery-item">
-          <img src="./assets/img/jpg/happy6.JPG" alt="Happy Moment 6" class="gallery-img" onclick="openLightbox();setCurrentSlide(6)">
-          <p class="gallery-description">I'm being trained on a radio as a Signal Support Systems Specialist</p>
-        </div>
-        <!-- Gallery Item 7 -->
-        <div class="gallery-item">
-          <img src="./assets/img/jpg/happy7.JPG" alt="Happy Moment 7" class="gallery-img" onclick="openLightbox();setCurrentSlide(7)">
-          <p class="gallery-description">579 Signal Company, the best team 4!</p>
-        </div>
-        <!-- Gallery Item 8 -->
-        <div class="gallery-item">
-          <img src="./assets/img/jpg/happy8.JPG" alt="Happy Moment 8" class="gallery-img" onclick="openLightbox();setCurrentSlide(8)">
-          <p class="gallery-description">Doing morning inspections on a snowy day... and building a snowman</p>
-        </div>
-        <!-- Gallery Item 9 -->
-        <div class="gallery-item">
-          <img src="./assets/img/jpg/happy9.JPG" alt="Happy Moment 9" class="gallery-img" onclick="openLightbox();setCurrentSlide(9)">
-          <p class="gallery-description">A pic with Team 4 during Field Training Exercise!</p>
-        </div>
-        <!-- Gallery Item 10 -->
-        <div class="gallery-item">
-          <img src="./assets/img/jpg/happy10.JPG" alt="Happy Moment 10" class="gallery-img" onclick="openLightbox();setCurrentSlide(10)">
-          <p class="gallery-description">Finally! Honorable Discharge!</p>
-        </div>
-      </div>
-    
-      <!-- Lightbox for enlarging photos -->
-      <div id="lightbox" class="lightbox">
-        <span class="close" onclick="closeLightbox()">&times;</span>
-        <div class="lightbox-content">
-          <img class="lightbox-img" id="lightboxImage" src="">
-          <p id="lightboxCaption" class="lightbox-caption"></p>
+        <div class="log">
+          <a class="log-row" href="research.html#clm5-withdrawals" data-od-id="archive-clm5">
+            <span class="mono muted">A1</span>
+            <div><h3>Incorporating Sectoral Groundwater Withdrawals in CLM5</h3><p>Agricultural, industrial and domestic withdrawals inside the Community Land Model, and what they do to recharge and depletion.</p></div>
+            <span class="pull ui muted">Land-surface model</span>
+          </a>
+          <a class="log-row" href="research.html#gnn-streamflow" data-od-id="archive-gnn">
+            <span class="mono muted">A2</span>
+            <div><h3>Improving Streamflow Prediction with Graph Neural Networks</h3><p>T-GCN, ASTGCN and Graph WaveNet on river networks, where accuracy rises moving downstream.</p></div>
+            <span class="pull ui muted">Machine learning</span>
+          </a>
+          <a class="log-row" href="research.html#adjacency-matrices" data-od-id="archive-adjacency">
+            <span class="mono muted">A3</span>
+            <div><h3>Automating Hydrologically-Informed Adjacency Matrices in ArcGIS</h3><p>A tool that builds flow-connection and upstream–downstream matrices without manual GIS work.</p></div>
+            <span class="pull ui muted">Tooling</span>
+          </a>
+          <a class="log-row" href="research.html#weather-shocks-gdp" data-od-id="archive-gdp">
+            <span class="mono muted">A4</span>
+            <div><h3>Weather Shocks and Real GDP via Local Projection</h3><p>Impulse responses of GDP to temperature and precipitation shocks, including South Korea and France.</p></div>
+            <span class="pull ui muted">Climate economics</span>
+          </a>
+          <a class="log-row" href="research.html#more-archive" data-od-id="archive-more">
+            <span class="mono muted">A5+</span>
+            <div><h3>Master's thesis and undergraduate research</h3><p>Two-dimensional global water-stress assessment with CLM5, and LSTM-s2s dam-inflow prediction with Luong attention.</p></div>
+            <span class="pull ui muted">More</span>
+          </a>
         </div>
       </div>
     </section>
-    
-    <!-- CSS for the gallery and lightbox -->
-    <style>
-      /* Gallery Layout */
-      .gallery {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr); /* Sets exactly 3 columns */
-        grid-gap: 10px; /* Adjusted for better spacing */
-      }
-      .gallery-item {
-        position: relative;
-        overflow: hidden;
-      }
-      
-      /* Images */
-      .gallery-img {
-        width: 100%;
-        height: 400px; /* Fixed height for uniformity */
-        object-fit: cover;
-        cursor: pointer;
-        border-radius: 10px;
-        transition: transform 0.3s ease;
-      }
-      /* Hover Effect */
-      .gallery-img:hover {
-          transform: scale(1.05);
-      }
 
-      .gallery-description {
-        margin-top: 8px;
-        text-align: center;
-        font-size: 14px;
-        color: #555;
-      }
-      /* Checkerboard effect */
-      .gallery-item:nth-child(odd) {
-          transform: translateY(20px);
-      }
-      .gallery-item:nth-child(even) {
-          transform: translateY(-20px);
-      }
-      .lightbox {
-        display: none;
-        position: fixed;
-        z-index: 1000;
-        padding-top: 50px;
-        left: 0;
-        top: 0;
-        width: 100%;
-        height: 100%;
-        background-color: rgba(0, 0, 0, 0.9);
-      }
-      .lightbox-content {
-        position: relative;
-        margin: auto;
-        width: 80%;
-        max-width: 700px;
-      }
-      .lightbox-img {
-        width: 100%;
-        border-radius: 10px;
-      }
-      .lightbox-caption {
-        text-align: center;
-        color: #ccc;
-        font-size: 18px;
-        margin-top: 10px;
-      }
-      .close {
-        position: absolute;
-        top: 20px;
-        right: 45px;
-        color: #fff;
-        font-size: 40px;
-        cursor: pointer;
-      }
-      /* Style for AGU Sessions */
-      .agu-sessions {
-        font-size: 1em; /* Matches the default font size; adjust as needed */
-        margin-top: 10px; /* Adds space between the description and the sessions */
-        list-style-type: decimal; /* Ensures numbering */
-        padding-left: 20px; /* Indents the list for better readability */
-      }
+    <section class="section cta" data-od-id="cta">
+      <div class="wrap">
+        <p class="eyebrow">Get in touch</p>
+        <h2 style="margin-top: 16px;">Floods, SAR, graph models, or <em class="flourish">water</em> economics? Let's talk.</h2>
+        <div class="btn-group"><a class="btn btn-primary" href="mailto:CHRIS.LEE@UCI.EDU" data-od-id="cta-email">Email me</a></div>
+      </div>
+    </section>
+  </main>
 
-      .agu-sessions li {
-        margin-bottom: 5px; /* Adds space between each session */
-      }
-      /* Style for AGU Invitation Phrase */
-      .agu-invite {
-        font-size: 1em; /* Matches the font size of site-description */
-        margin-top: 10px; /* Adds space above the invitation */
-        display: block; /* Ensures the phrase starts on a new line */
-        color: #f7c6c6; /* Darker shade for emphasis */
-        font-weight: bold; /* Makes the text bold */
-      }
-
-    </style>
-    
-    <!-- JavaScript for Lightbox functionality -->
-    <script>
-      function openLightbox() {
-        document.getElementById('lightbox').style.display = 'block';
-      }
-    
-      function closeLightbox() {
-        document.getElementById('lightbox').style.display = 'none';
-      }
-    
-      function setCurrentSlide(slideIndex) {
-        const images = [
-          './assets/img/jpg/happy1.jpeg',
-          './assets/img/jpg/happy2.jpeg',
-          './assets/img/jpg/happy3.jpeg',
-          './assets/img/jpg/happy4.jpeg',
-          './assets/img/jpg/happy5.JPG',
-          './assets/img/jpg/happy6.JPG',
-          './assets/img/jpg/happy7.JPG',
-          './assets/img/jpg/happy8.JPG',
-          './assets/img/jpg/happy9.JPG',
-          './assets/img/jpg/happy10.JPG'
-        ];
-    
-        const captions = [
-          'Prof. Dan Li at Boston Univ. visited the lab for a seminar talk and research discussions!',
-          'I attended the HydroML 2024 Symposium in Richland, WA, USA, organized by the Pacific Northwest National Lab (PNNL).',
-          'I attended the KWRA annual meeting in Jeju, and won the Best Presentation Award.',
-          'I presented IAHR YPN to IAHR president, Philippe Gourbesville, as an ambassador in Yonsei University YPN.',
-          "I've been spending my weekends eating Korean BBQ with my US military friends...",
-          "I'm being trained on a radio as a Signal Support Systems Specialist",
-          '579 Signal Company, the best team 4!',
-          'Doing morning inspections on a snowy day... and building a snowman',
-          'A pic with Team 4 during Field Training Exercise!',
-          'Finally! Honorable Discharge!'
-        ];
-
-        // Validate slideIndex
-        if (slideIndex < 1 || slideIndex > images.length) {
-          console.error('Invalid slide index');
-          return;
-        }
-
-        document.getElementById('lightboxImage').src = images[slideIndex - 1];
-        document.getElementById('lightboxCaption').innerText = captions[slideIndex - 1];
-      }
-    </script>
-
-    
-
-    <footer class="footer">
-      <p>&copy; Jonghyeok Lee, 2024</p>
-    </footer>
-
-    <!-- Import JS: Particles Theme -->
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-    <!-- Import JS: Sweet Scroll -->
-    <script src="./assets/js/sweet-scroll.min.js"></script>
-    <!-- Import JS: Google Analytics -->
-    <script src="./assets/js/google-analytics.js"></script>
-    <!-- Import JS: Main Script -->
-    <script src="./assets/js/main.js"></script>
-  </body>
+  <footer class="pagefoot" data-od-id="footer">
+    <div class="wrap">
+      <span class="ui muted">© 2026 Chris Lee</span>
+      <nav class="foot-links" aria-label="Elsewhere">
+        <a href="mailto:CHRIS.LEE@UCI.EDU">Email</a>
+        <a href="https://github.com/HYDRO-CHRIS-LEE/" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/종혁-이-70801713b/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://scholar.google.com/citations?user=217wzTQAAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar</a>
+        <a href="CV_Jonghyeok_LEE.pdf" target="_blank" rel="noopener">CV</a>
+      </nav>
+      <span class="mono muted foot-right">33.6405° N, 117.8443° W</span>
+    </div>
+  </footer>
+  <script src="assets/site.js"></script>
+</body>
 </html>
