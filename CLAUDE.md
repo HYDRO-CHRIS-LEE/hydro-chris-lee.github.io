@@ -26,7 +26,7 @@ Nav is Home / Research / Publications / Moments and is duplicated in each page's
 
 ## Leftovers from the previous site (safe to delete)
 
-`assets/css/`, `assets/js/`, `assets/fonts/`, `assets/img/jpg/`, `assets/img/webp/`, `README.md`, `My-Alternate-Portfolio-Website.jpg` belong to the old particles.js template and are no longer referenced. `google58bd251f5c47639c.html` is the Search Console verification file and must stay.
+`assets/css/`, `assets/js/`, `assets/fonts/` belong to the old particles.js template and are no longer referenced. (`README.md` and `My-Alternate-Portfolio-Website.jpg` have already been deleted. `assets/img/jpg/` and `assets/img/webp/` still hold the original-resolution sources that `assets/img/` was localized from, so check before removing them.) `google58bd251f5c47639c.html` is the Search Console verification file and must stay.
 
 ## Conventions
 
