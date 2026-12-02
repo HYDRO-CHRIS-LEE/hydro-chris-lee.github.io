@@ -64,7 +64,7 @@
           <div class="sticky">
             <h2 data-od-id="rafts-title">RAFTS</h2>
             <p class="flourish" style="font-size: clamp(24px, 2.4vw, 34px); line-height: 1.15; margin-top: 12px;">Rainfall-to-Flood Translator from Satellites</p>
-            <p class="muted" style="margin-top: 20px; max-width: 36ch;">Global flood inundation modeling using machine learning, with Prof. Amir AghaKouchak at the Center for Hydrometeorology &amp; Remote Sensing.</p>
+            <p class="muted" style="margin-top: 20px; max-width: 36ch;">Global daily flood dataset, with Prof. Amir AghaKouchak at the Center for Hydrometeorology &amp; Remote Sensing.</p>
             <nav class="subnav" aria-label="RAFTS sections" data-od-id="rafts-subnav">
               <a href="#rafts-overview"><span>Overview</span><span class="mono">1.1</span></a>
               <a href="#rafts-inputs"><span>Satellite inputs</span><span class="mono">1.2</span></a>
@@ -78,8 +78,8 @@
           <div>
             <!-- 1.1 Overview -->
             <div id="rafts-overview" class="stack" style="--stack: 28px;" data-od-id="rafts-overview">
-              <p class="body-lg">RAFTS estimates per-event surface-water inundation in ungauged basins by fusing satellite observations (Sentinel-1 SAR, MODIS, PERSIANN V3 precipitation) with a triangulated landscape mesh and the Forcing × Landscape × Observation (FLO) probabilistic model.</p>
-              <p class="body-lg muted">The pipeline runs end-to-end per chip or bounding-box domain, from GEE-mediated data acquisition through constraint-aware mesh generation, and the FLO soft-anchor extent solve, and emits diagnostic figures plus reproducible metric reports.</p>
+              <p class="body-lg">RAFTS estimates daily flood water over unobservable by fusing satellite observations with a triangulated landscape mesh and the Forcing × Landscape × Observation (FLO) model.</p>
+              <p class="body-lg muted">It runs end-to-end per chip or bounding-box domain, from GEE-mediated data acquisition through constraint-aware mesh generation and the FLO soft-anchor extent solve, and emits diagnostic figures plus reproducible metric reports.</p>
               <ul class="tags" aria-label="Inputs and components">
                 <li class="tag">Sentinel-1 SAR</li><li class="tag">MODIS</li><li class="tag">PERSIANN V3 precipitation</li><li class="tag">Landscape mesh</li><li class="tag">FLO model</li>
               </ul>
@@ -91,7 +91,8 @@
                   <p class="muted">Every cell of the map is either detected by a satellite that day, bridged from a detection on a neighbouring day, or inferred from rain, rivers and flat ground where no sensor could see.</p>
                 </div>
               </div>
-              <p class="body-lg muted">Why it is needed: satellites see a flood only on the days they pass. Of the 5,503 floods in the DFO archive (1985–2023), 49.4 % end within 5 days, 55.6 % within 6 and 77.4 % within 12, the revisit intervals of Sentinel-2 and Sentinel-1. A flood record built from detections alone misses most of each event's duration and some events entirely.</p>
+              <div data-od-id="rafts-why"><h4 class="subhead">Why it is needed</h4>
+              <p class="body-lg muted">Satellites see a flood only on the days they pass. Of the 5,503 floods in the DFO archive (1985–2023), 49.4 % end within 5 days, 55.6 % within 6 and 77.4 % within 12, the revisit intervals of Sentinel-2 and Sentinel-1. A flood record built from detections alone misses most of each event's duration and some events entirely.</p></div>
               <figure class="fig fig-plot fig-single" data-od-id="fig-necessity"><img src="assets/img/rafts-necessity-a.jpg" width="1024" height="580" loading="lazy" alt="Histogram of the share of 5,503 DFO floods by duration in calendar days, from 1 to more than 30 days; dotted lines mark that 49.4 % end within 5 days, 55.6 % within 6 and 77.4 % within 12" data-lightbox data-caption="DFO flood durations, n = 5,503 (1985–2023). 49.4 % of floods end within 5 days, 55.6 % within 6 and 77.4 % within 12."><figcaption>Fig. 1.1b · DFO flood durations, n = 5,503 · dotted lines at 5, 6 and 12 days</figcaption></figure>
             </div>
 
@@ -105,13 +106,13 @@
                   <figure class="fig" data-od-id="fig-input-s1"><img src="assets/img/web-s1-valencia.jpg" width="1200" height="1200" loading="lazy" alt="Sentinel-1 VV backscatter, 31 October 2024, a 64 km square south of Valencia; flooded ground around the Albufera lagoon shows dark, low backscatter; colour bar −25 to −5 dB, 10 km scale bar" data-lightbox data-caption="Sentinel-1A VV backscatter, 31 October 2024, ascending pass, relative orbit 103. 64 km square centred on 39.35° N, 0.58° W. Smooth open water returns little signal and shows dark. Display −25 to 0 dB."></figure>
                   <h4>Sentinel-1 SAR</h4>
                   <p>C-band radar sees through cloud and at night, so it captures open water during the event itself. It is the Observation term.</p>
-                  <dl class="specs"><dt>Band</dt><dd>C-band, VV / VH</dd><dt>Resolution</dt><dd>10 m (GRD)</dd><dt>Revisit</dt><dd>6 – 12 days</dd><dt>Role</dt><dd>Observation · water extent</dd></dl>
+                  <dl class="specs"><dt>Band</dt><dd>C-band, VV</dd><dt>Resolution</dt><dd>30 m (RTC)</dd><dt>Revisit</dt><dd>6 – 12 days</dd><dt>Role</dt><dd>Observation · water extent</dd></dl>
                 </div>
                 <div class="datacard" data-od-id="input-modis">
                   <figure class="fig" data-od-id="fig-input-modis"><img src="assets/img/web-modis-valencia.png" width="1200" height="1200" loading="lazy" alt="MODIS Aqua false colour, bands 7-2-1, 2 November 2024, the same 64 km square; land is green, flood water south of Valencia dark blue, clouds white and cyan; 10 km scale bar" data-lightbox data-caption="MODIS Aqua surface reflectance, bands 7-2-1, 2 November 2024, the same 64 km square. Water shows dark blue, cloud white. 26 % of the square is cloud on the clearest day of the event."></figure>
                   <h4>MODIS</h4>
                   <p>Daily optical coverage from Terra and Aqua fills the gaps between radar passes and anchors the landscape state before and after the flood.</p>
-                  <dl class="specs"><dt>Product</dt><dd>Terra / Aqua surface reflectance</dd><dt>Resolution</dt><dd>250 – 500 m</dd><dt>Revisit</dt><dd>Daily</dd><dt>Role</dt><dd>Observation · landscape state</dd></dl>
+                  <dl class="specs"><dt>Product</dt><dd>Terra / Aqua surface reflectance</dd><dt>Resolution</dt><dd>250 – 500 m</dd><dt>Revisit</dt><dd>Daily</dd><dt>Role</dt><dd>Observation · water extent</dd></dl>
                 </div>
                 <div class="datacard" data-od-id="input-persiann">
                   <figure class="fig" data-od-id="fig-input-persiann"><img src="assets/img/web-persiann-valencia.png" width="1200" height="1200" loading="lazy" alt="PERSIANN V3 event rain, 29 October to 5 November 2024, the same 64 km square on a 0.04 degree grid; heaviest inland to the west, colour bar 0 to 200 mm, 10 km scale bar" data-lightbox data-caption="PERSIANN V3 event-total rain, 29 October – 5 November 2024, 0.04° grid, the same 64 km square. Mean 118 mm, maximum 175 mm in the square."></figure>
@@ -134,12 +135,12 @@
               <div style="margin-top: 28px;">
                 <div class="step" data-od-id="step-mesh">
                   <div><span class="idx">02</span><h4 style="margin-top: 8px;">Landscape mesh</h4><p>The domain is triangulated with constraints that follow rivers, ridges and built edges, so that the extent solve respects real landscape structure instead of a pixel grid.</p>
-                    <dl class="io"><dt>In</dt><dd>Terrain, drainage lines, domain box</dd><dt>Out</dt><dd>Constraint-aware triangulated mesh</dd></dl></div>
-                  <figure class="fig" data-od-id="fig-mesh"><img src="assets/img/web-mesh-valencia.jpg" width="2400" height="1500" loading="lazy" alt="Grey shaded terrain of a 9.6 by 6 km window inland of Valencia, with river constraint edges drawn as blue lines and ridge constraint edges as orange lines; 1 km scale bar" data-lightbox data-caption="Mesh constraints, a 9.6 × 6 km window inland of Valencia, shaded by terrain (34 – 480 m). Blue: river constraint edges (46,272 edges, 165.5 km). Orange: ridge constraint edges (4,438 edges, 62.6 km)."><figcaption>Mesh constraints · blue river edges · orange ridge edges · 9.6 × 6 km · 1 km bar</figcaption></figure>
+                    <dl class="io"><dt>In</dt><dd>Terrain, drainage lines, LULC, OpenStreetMap, domain box</dd><dt>Out</dt><dd>Constraint-aware triangulated mesh</dd></dl></div>
+                  <figure class="fig" data-od-id="fig-mesh"><img src="assets/img/web-mesh-valencia.jpg" width="2400" height="1500" loading="lazy" alt="Grey shaded terrain of a 9.6 by 6 km window inland of Valencia, overlaid with the light-grey triangle outlines of the landscape mesh, with river constraint edges drawn as blue lines and ridge constraint edges as orange lines; 1 km scale bar" data-lightbox data-caption="Mesh constraints, a 9.6 × 6 km window inland of Valencia, shaded by terrain (34 – 480 m), with the mesh triangles outlined in light grey (1,019,797 triangles). Blue: river constraint edges (46,272 edges, 165.5 km). Orange: ridge constraint edges (4,438 edges, 62.6 km)."><figcaption>Mesh constraints · grey triangle outlines · blue river edges · orange ridge edges · 9.6 × 6 km · 1 km bar</figcaption></figure>
                 </div>
                 <div class="step" data-od-id="step-extent">
-                  <div><span class="idx">03</span><h4 style="margin-top: 8px;">FLO extent solve</h4><p>Forcing, landscape and observation terms are combined in the probabilistic model; soft anchors from SAR water pixels pull the solution toward what was actually seen. In one solve, a random walker leaving each unknown cell walks the mesh until it meets a water or non-water detection; the share that reach water first is the cell's flood probability.</p>
-                    <dl class="io"><dt>In</dt><dd>PERSIANN V3 forcing, mesh, Sentinel-1 water mask</dd><dt>Out</dt><dd>Per-event inundation probability and extent</dd></dl></div>
+                  <div><span class="idx">03</span><h4 style="margin-top: 8px;">FLO extent solve</h4><p>Forcing, landscape and observation terms are combined in the probabilistic model; soft anchors from MODIS water pixels, forcing, and landscape pull the solution toward what was actually seen. In one solve, a random walker leaving each unknown cell walks the mesh until it meets a water or non-water evidence; the share that reach water first is the cell's random walker flood probability.</p>
+                    <dl class="io"><dt>In</dt><dd>forcing, landscape, and observation's evidence</dd><dt>Out</dt><dd>daily random walker flood probability and extent</dd></dl></div>
                   <figure class="fig" data-od-id="fig-one-solve"><img src="assets/img/agu-one-solve-walkers.gif" width="1396" height="1020" loading="lazy" alt="Animation: random walkers leave a dashed box, walk cell to cell and vanish when they reach water or non-water detections; a levee turns one back; 8 of 10 reach water first, so p is about 0.8" data-lightbox data-caption="A random walker on the mesh gives every cell a flood probability: 8 of 10 walkers reach water first, p ≈ 0.8. Explanatory animation, not a run result."><figcaption>8 of 10 walkers reach water · p ≈ 0.8</figcaption></figure>
                 </div>
               </div>
@@ -200,9 +201,9 @@
                   <div><dt>Event</dt><dd>Rio Grande do Sul flood</dd></div>
                   <div><dt>Window</dt><dd class="mono">2024-05-02 → 05-16</dd></div>
                   <div><dt>Region</dt><dd>Rio Grande do Sul, Brazil</dd></div>
-                  <div><dt>Finding</dt><dd>A RAFTS map from day 1; a full 30 m image only on day 7</dd></div>
+                  <div><dt>Finding</dt><dd>A RAFTS map from day 1; a full 30 m image only on day 6 and 8</dd></div>
                 </dl>
-                <figure class="fig" data-od-id="fig-rgs-hourly"><img src="assets/img/agu-rio-grande-do-sul-hourly-dark.gif" data-src-dark="assets/img/agu-rio-grande-do-sul-hourly-dark.gif" data-src-light="assets/img/agu-rio-grande-do-sul-hourly-light.gif" width="1440" height="503" loading="lazy" alt="Animation stepping through the Rio Grande do Sul flood in Brazil, 2 to 16 May 2024: the hour's PERSIANN V3 rain and routed river load with a timeline, the water satellites detected that day, and the RAFTS flood map of that day" data-lightbox data-caption="Rio Grande do Sul, Brazil, 2024: rain and river load, then daily satellite and RAFTS maps. A RAFTS map from day 1; a full 30 m image only on day 7. Shown every 6th hour."><figcaption>Fig. 1.4c · Rio Grande do Sul · rain and river load · daily satellite vs. RAFTS map · every 6th hour</figcaption></figure>
+                <figure class="fig" data-od-id="fig-rgs-hourly"><img src="assets/img/agu-rio-grande-do-sul-hourly-dark.gif" data-src-dark="assets/img/agu-rio-grande-do-sul-hourly-dark.gif" data-src-light="assets/img/agu-rio-grande-do-sul-hourly-light.gif" width="1440" height="503" loading="lazy" alt="Animation stepping through the Rio Grande do Sul flood in Brazil, 2 to 16 May 2024: the hour's PERSIANN V3 rain and routed river load with a timeline, the water satellites detected that day, and the RAFTS flood map of that day" data-lightbox data-caption="Rio Grande do Sul, Brazil, 2024: rain and river load, then daily satellite and RAFTS maps. A RAFTS map from day 1; a full 30 m image only on day 6 and 8. Shown every 6th hour."><figcaption>Fig. 1.4c · Rio Grande do Sul · rain and river load · daily satellite vs. RAFTS map · every 6th hour</figcaption></figure>
               </div>
             </div>
 
@@ -383,9 +384,9 @@
     <div class="wrap">
       <span class="ui muted">© 2026 Chris Lee</span>
       <nav class="foot-links" aria-label="Elsewhere">
-        <a href="mailto:CHRIS.LEE@UCI.EDU">Email</a>
+        <a href="mailto:chris.lee@uci.edu" data-copy-email>Email</a>
         <a href="https://github.com/HYDRO-CHRIS-LEE/" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/종혁-이-70801713b/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.linkedin.com/in/chris-lee-70801713b/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://scholar.google.com/citations?user=217wzTQAAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar</a>
         <a href="CV_Jonghyeok_LEE.pdf" target="_blank" rel="noopener">CV</a>
       </nav>

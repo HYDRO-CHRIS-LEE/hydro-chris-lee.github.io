@@ -234,4 +234,37 @@
     tabs.forEach(function (t) { t.addEventListener('click', function () { apply(t.getAttribute('data-filter')); }); });
     apply('all');
   }
+  /* ── email links: copy the address and show a toast, then let mailto open the mail app ── */
+  var mailLinks = document.querySelectorAll('[data-copy-email]');
+  if (mailLinks.length) {
+    var toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.setAttribute('role', 'status');
+    toast.setAttribute('aria-live', 'polite');
+    toast.setAttribute('data-od-id', 'email-toast');
+    document.body.appendChild(toast);
+    var hideTimer;
+    var show = function (msg) {
+      toast.textContent = msg;
+      toast.classList.add('is-on');
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(function () { toast.classList.remove('is-on'); }, 2600);
+    };
+    var copyText = function (text) {
+      if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+      return new Promise(function (res, rej) {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy') ? res() : rej(); } catch (e) { rej(e); }
+        document.body.removeChild(ta);
+      });
+    };
+    mailLinks.forEach(function (a) {
+      a.addEventListener('click', function () {
+        var addr = a.getAttribute('href').replace(/^mailto:/, '');
+        copyText(addr).then(function () { show(addr + ' copied'); }, function () { show(addr); });
+      });
+    });
+  }
 })();
