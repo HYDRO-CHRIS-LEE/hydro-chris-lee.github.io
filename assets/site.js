@@ -11,6 +11,7 @@
   /* ── theme ── */
   function themeLabel() {
     var isLight = root.classList.contains('light');
+    document.querySelectorAll('img[data-src-light][data-src-dark]').forEach(function (im) { var s = im.getAttribute(isLight ? 'data-src-light' : 'data-src-dark'); if (im.getAttribute('src') !== s) im.setAttribute('src', s); });
     document.querySelectorAll('[data-theme-label]').forEach(function (el) { el.textContent = isLight ? 'Dark' : 'Light'; });
     document.querySelectorAll('[data-theme-toggle]').forEach(function (b) { b.setAttribute('aria-pressed', String(isLight)); });
   }

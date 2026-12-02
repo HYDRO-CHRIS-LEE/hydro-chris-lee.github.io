@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Research · Chris Lee</title>
-  <meta name="description" content="RAFTS, the Rainfall-to-Flood Translator from Satellites: inputs, pipeline, flood-event results and outputs. Plus quantum machine learning in hydrology and an archive of research from Yonsei University.">
+  <meta name="description" content="RAFTS, the Rainfall-to-Flood Translator from Satellites: inputs, pipeline, flood-event results and outputs. Plus an archive of research from Yonsei University.">
   <link rel="icon" href="assets/img/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,14 +41,14 @@
     <section class="page-head wrap" data-od-id="research-head">
       <p class="eyebrow">Research</p>
       <h1>Current work, and the <em class="flourish">archive</em>.</h1>
-      <p class="lead">Two doctoral threads in progress at CHRS, and the research from Yonsei University that led here.</p>
+      <p class="lead">Doctoral work in progress at CHRS, and the research from Yonsei University that led here.</p>
       <div class="row-between" style="margin-top: 40px;">
         <div class="tabs" role="group" aria-label="Filter projects" data-od-id="research-filter">
           <button class="tab" type="button" data-filter="all" aria-pressed="true">All</button>
           <button class="tab" type="button" data-filter="current" aria-pressed="false">Current</button>
           <button class="tab" type="button" data-filter="archive" aria-pressed="false">Archive</button>
         </div>
-        <span class="ui muted" data-filter-count>08 projects</span>
+        <span class="ui muted" data-filter-count>07 projects</span>
       </div>
     </section>
 
@@ -71,77 +71,76 @@
               <a href="#rafts-pipeline"><span>Pipeline</span><span class="mono">1.3</span></a>
               <a href="#rafts-events"><span>Flood events</span><span class="mono">1.4</span></a>
               <a href="#rafts-outputs"><span>Outputs</span><span class="mono">1.5</span></a>
+              <a href="#rafts-world"><span>Worldwide</span><span class="mono">1.6</span></a>
             </nav>
           </div>
 
           <div>
             <!-- 1.1 Overview -->
             <div id="rafts-overview" class="stack" style="--stack: 28px;" data-od-id="rafts-overview">
-              <p class="body-lg">RAFTS estimates per-event surface-water inundation in ungauged basins by fusing satellite observations (Sentinel-1 SAR, MODIS, IMERG precipitation) with a triangulated landscape mesh and the Forcing × Landscape × Observation (FLO) probabilistic model.</p>
-              <p class="body-lg muted">The pipeline runs end-to-end per chip or bounding-box domain, from GEE-mediated data acquisition through constraint-aware mesh generation, the FLO soft-anchor extent solve, CVWL water-depth estimation and structured-ensemble uncertainty, and emits diagnostic figures plus reproducible metric reports.</p>
+              <p class="body-lg">RAFTS estimates per-event surface-water inundation in ungauged basins by fusing satellite observations (Sentinel-1 SAR, MODIS, PERSIANN V3 precipitation) with a triangulated landscape mesh and the Forcing × Landscape × Observation (FLO) probabilistic model.</p>
+              <p class="body-lg muted">The pipeline runs end-to-end per chip or bounding-box domain, from GEE-mediated data acquisition through constraint-aware mesh generation, and the FLO soft-anchor extent solve, and emits diagnostic figures plus reproducible metric reports.</p>
               <ul class="tags" aria-label="Inputs and components">
-                <li class="tag">Sentinel-1 SAR</li><li class="tag">MODIS</li><li class="tag">IMERG precipitation</li><li class="tag">Landscape mesh</li><li class="tag">FLO model</li>
+                <li class="tag">Sentinel-1 SAR</li><li class="tag">MODIS</li><li class="tag">PERSIANN V3 precipitation</li><li class="tag">Landscape mesh</li><li class="tag">FLO model</li>
               </ul>
-              <div class="slot wide" role="img" aria-label="Figure slot: RAFTS end-to-end schematic">Figure slot · RAFTS schematic<small>Forcing × Landscape × Observation, from satellite scenes to a per-event inundation map.</small></div>
+              <div class="split-even" style="align-items: center;" data-od-id="rafts-agu-lead">
+                <figure class="fig" data-od-id="fig-valencia-rafts-daily"><img src="assets/img/agu-valencia-rafts-daily-dark.gif" data-src-dark="assets/img/agu-valencia-rafts-daily-dark.gif" data-src-light="assets/img/agu-valencia-rafts-daily-light.gif" width="549" height="749" loading="lazy" alt="Animation, one frame per day from 29 October to 5 November 2024: the RAFTS flood map of the coastal plain south of Valencia, navy flood water spreading around the Albufera lagoon" data-lightbox data-caption="The RAFTS flood map of Valencia, one frame per day, 29 October to 5 November 2024. Navy: RAFTS flood."><figcaption>Fig. 1.1a · Valencia, 29 Oct → 5 Nov 2024 · daily RAFTS flood map</figcaption></figure>
+                <div class="stack" style="--stack: 16px;">
+                  <span class="ui muted">AGU26 · H31J-03 · From Detection to Evidence</span>
+                  <p class="body-lg">RAFTS turns satellite readings, terrain and rain into evidence, then into a daily flood map.</p>
+                  <p class="muted">Every cell of the map is either detected by a satellite that day, bridged from a detection on a neighbouring day, or inferred from rain, rivers and flat ground where no sensor could see.</p>
+                </div>
+              </div>
+              <p class="body-lg muted">Why it is needed: satellites see a flood only on the days they pass. Of the 5,503 floods in the DFO archive (1985–2023), 49.4 % end within 5 days, 55.6 % within 6 and 77.4 % within 12, the revisit intervals of Sentinel-2 and Sentinel-1. A flood record built from detections alone misses most of each event's duration and some events entirely.</p>
+              <figure class="fig fig-plot fig-single" data-od-id="fig-necessity"><img src="assets/img/rafts-necessity-a.jpg" width="1024" height="580" loading="lazy" alt="Histogram of the share of 5,503 DFO floods by duration in calendar days, from 1 to more than 30 days; dotted lines mark that 49.4 % end within 5 days, 55.6 % within 6 and 77.4 % within 12" data-lightbox data-caption="DFO flood durations, n = 5,503 (1985–2023). 49.4 % of floods end within 5 days, 55.6 % within 6 and 77.4 % within 12."><figcaption>Fig. 1.1b · DFO flood durations, n = 5,503 · dotted lines at 5, 6 and 12 days</figcaption></figure>
             </div>
 
             <!-- 1.2 Satellite inputs -->
             <div id="rafts-inputs" class="block" data-od-id="rafts-inputs">
               <div class="block-head"><span class="idx">1.2</span><h3>Satellite inputs</h3><span class="ui">What each sensor contributes</span></div>
               <p class="body-lg muted" style="max-width: 62ch; margin-bottom: 28px;">Three public data streams, pulled through Google Earth Engine for any chip or bounding-box domain. Each feeds a different term of the FLO model.</p>
+              <figure class="fig" style="margin-bottom: 28px;" data-od-id="fig-flo-card"><img src="assets/img/agu-flo-card-dark.png" data-src-dark="assets/img/agu-flo-card-dark.png" data-src-light="assets/img/agu-flo-card.png" width="1500" height="929" loading="lazy" alt="Illustrated landscape labelled with the FLO factors: forcing (F1 local rainfall, F2 upstream load, F3 abrupt release, F4 boundary level), landscape (L1 river corridor, L2 local terrain, L3 storage, L4 infrastructure, L5 boundary level) and observation (O1 direct evidence to O5 timing mismatch); dashed boxes are not in RAFTS yet" data-lightbox data-caption="Forcing, landscape and observation decide each unknown cell. Dashed boxes are not in RAFTS yet. Extended Data Figure 1, in preparation."><figcaption>Fig. 1.2 · Forcing, landscape and observation decide each unknown cell · dashed = not in RAFTS yet</figcaption></figure>
               <div class="grid-3">
                 <div class="datacard" data-od-id="input-sentinel1">
-                  <div class="slot square" role="img" aria-label="Figure slot: Sentinel-1 SAR scene">Figure slot<small>Sentinel-1 SAR backscatter over the study domain, during the event.</small></div>
+                  <figure class="fig" data-od-id="fig-input-s1"><img src="assets/img/web-s1-valencia.jpg" width="1200" height="1200" loading="lazy" alt="Sentinel-1 VV backscatter, 31 October 2024, a 64 km square south of Valencia; flooded ground around the Albufera lagoon shows dark, low backscatter; colour bar −25 to −5 dB, 10 km scale bar" data-lightbox data-caption="Sentinel-1A VV backscatter, 31 October 2024, ascending pass, relative orbit 103. 64 km square centred on 39.35° N, 0.58° W. Smooth open water returns little signal and shows dark. Display −25 to 0 dB."></figure>
                   <h4>Sentinel-1 SAR</h4>
                   <p>C-band radar sees through cloud and at night, so it captures open water during the event itself. It is the Observation term.</p>
                   <dl class="specs"><dt>Band</dt><dd>C-band, VV / VH</dd><dt>Resolution</dt><dd>10 m (GRD)</dd><dt>Revisit</dt><dd>6 – 12 days</dd><dt>Role</dt><dd>Observation · water extent</dd></dl>
                 </div>
                 <div class="datacard" data-od-id="input-modis">
-                  <div class="slot square" role="img" aria-label="Figure slot: MODIS composite">Figure slot<small>MODIS surface reflectance or water index for the same window.</small></div>
+                  <figure class="fig" data-od-id="fig-input-modis"><img src="assets/img/web-modis-valencia.png" width="1200" height="1200" loading="lazy" alt="MODIS Aqua false colour, bands 7-2-1, 2 November 2024, the same 64 km square; land is green, flood water south of Valencia dark blue, clouds white and cyan; 10 km scale bar" data-lightbox data-caption="MODIS Aqua surface reflectance, bands 7-2-1, 2 November 2024, the same 64 km square. Water shows dark blue, cloud white. 26 % of the square is cloud on the clearest day of the event."></figure>
                   <h4>MODIS</h4>
                   <p>Daily optical coverage from Terra and Aqua fills the gaps between radar passes and anchors the landscape state before and after the flood.</p>
                   <dl class="specs"><dt>Product</dt><dd>Terra / Aqua surface reflectance</dd><dt>Resolution</dt><dd>250 – 500 m</dd><dt>Revisit</dt><dd>Daily</dd><dt>Role</dt><dd>Observation · landscape state</dd></dl>
                 </div>
-                <div class="datacard" data-od-id="input-imerg">
-                  <div class="slot square" role="img" aria-label="Figure slot: IMERG rainfall accumulation">Figure slot<small>IMERG event-total precipitation over the basin.</small></div>
-                  <h4>IMERG precipitation</h4>
-                  <p>Merged satellite rainfall gives the forcing that drives the event, at half-hourly steps that can be accumulated per storm.</p>
-                  <dl class="specs"><dt>Product</dt><dd>GPM IMERG</dd><dt>Resolution</dt><dd>0.1°</dd><dt>Cadence</dt><dd>30 min</dd><dt>Role</dt><dd>Forcing · rainfall</dd></dl>
+                <div class="datacard" data-od-id="input-persiann">
+                  <figure class="fig" data-od-id="fig-input-persiann"><img src="assets/img/web-persiann-valencia.png" width="1200" height="1200" loading="lazy" alt="PERSIANN V3 event rain, 29 October to 5 November 2024, the same 64 km square on a 0.04 degree grid; heaviest inland to the west, colour bar 0 to 200 mm, 10 km scale bar" data-lightbox data-caption="PERSIANN V3 event-total rain, 29 October – 5 November 2024, 0.04° grid, the same 64 km square. Mean 118 mm, maximum 175 mm in the square."></figure>
+                  <h4>PERSIANN V3 precipitation</h4>
+                  <p>Satellite rainfall from CHRS gives the forcing that drives the event, at hourly steps that can be accumulated per storm.</p>
+                  <dl class="specs"><dt>Product</dt><dd>PERSIANN V3</dd><dt>Cadence</dt><dd>Hourly</dd><dt>Role</dt><dd>Forcing · rainfall</dd></dl>
                 </div>
               </div>
             </div>
 
             <!-- 1.3 Pipeline -->
             <div id="rafts-pipeline" class="block" data-od-id="rafts-pipeline">
-              <div class="block-head"><span class="idx">1.3</span><h3>Pipeline</h3><span class="ui">Six stages, end to end</span></div>
+              <div class="block-head"><span class="idx">1.3</span><h3>Pipeline</h3><span class="ui">Four stages, end to end</span></div>
               <ol class="stages" aria-label="RAFTS pipeline" data-od-id="rafts-stages">
                 <li class="stage"><span class="idx">01</span><h4>Acquire</h4><p>GEE-mediated data acquisition for a chip or bounding-box domain.</p></li>
                 <li class="stage"><span class="idx">02</span><h4>Mesh</h4><p>Constraint-aware triangulated landscape mesh generation.</p></li>
                 <li class="stage"><span class="idx">03</span><h4>Extent</h4><p>FLO soft-anchor solve for the inundated extent.</p></li>
-                <li class="stage"><span class="idx">04</span><h4>Depth</h4><p>CVWL water-depth estimation over the extent.</p></li>
-                <li class="stage"><span class="idx">05</span><h4>Uncertainty</h4><p>Structured-ensemble uncertainty for every event.</p></li>
-                <li class="stage"><span class="idx">06</span><h4>Report</h4><p>Diagnostic figures and reproducible metric reports.</p></li>
+                <li class="stage"><span class="idx">04</span><h4>Report</h4><p>Diagnostic figures and reproducible metric reports.</p></li>
               </ol>
               <div style="margin-top: 28px;">
                 <div class="step" data-od-id="step-mesh">
                   <div><span class="idx">02</span><h4 style="margin-top: 8px;">Landscape mesh</h4><p>The domain is triangulated with constraints that follow rivers, ridges and built edges, so that the extent solve respects real landscape structure instead of a pixel grid.</p>
                     <dl class="io"><dt>In</dt><dd>Terrain, drainage lines, domain box</dd><dt>Out</dt><dd>Constraint-aware triangulated mesh</dd></dl></div>
-                  <div class="slot" role="img" aria-label="Figure slot: triangulated landscape mesh">Figure slot<small>Mesh over the domain, with constraint edges highlighted.</small></div>
+                  <figure class="fig" data-od-id="fig-mesh"><img src="assets/img/web-mesh-valencia.jpg" width="2400" height="1500" loading="lazy" alt="Grey shaded terrain of a 9.6 by 6 km window inland of Valencia, with river constraint edges drawn as blue lines and ridge constraint edges as orange lines; 1 km scale bar" data-lightbox data-caption="Mesh constraints, a 9.6 × 6 km window inland of Valencia, shaded by terrain (34 – 480 m). Blue: river constraint edges (46,272 edges, 165.5 km). Orange: ridge constraint edges (4,438 edges, 62.6 km)."><figcaption>Mesh constraints · blue river edges · orange ridge edges · 9.6 × 6 km · 1 km bar</figcaption></figure>
                 </div>
                 <div class="step" data-od-id="step-extent">
-                  <div><span class="idx">03</span><h4 style="margin-top: 8px;">FLO extent solve</h4><p>Forcing, landscape and observation terms are combined in the probabilistic model; soft anchors from SAR water pixels pull the solution toward what was actually seen.</p>
-                    <dl class="io"><dt>In</dt><dd>IMERG forcing, mesh, Sentinel-1 water mask</dd><dt>Out</dt><dd>Per-event inundation probability and extent</dd></dl></div>
-                  <div class="slot" role="img" aria-label="Figure slot: FLO extent solve">Figure slot<small>Inundation probability on the mesh, with SAR anchors overlaid.</small></div>
-                </div>
-                <div class="step" data-od-id="step-depth">
-                  <div><span class="idx">04</span><h4 style="margin-top: 8px;">CVWL water depth</h4><p>Water depth is estimated over the solved extent from the mesh geometry and the water-level constraints along the flood boundary.</p>
-                    <dl class="io"><dt>In</dt><dd>Extent, mesh elevations</dd><dt>Out</dt><dd>Water-depth field</dd></dl></div>
-                  <div class="slot" role="img" aria-label="Figure slot: water-depth map">Figure slot<small>Depth map for the event, with a depth colour bar.</small></div>
-                </div>
-                <div class="step" data-od-id="step-uncertainty">
-                  <div><span class="idx">05</span><h4 style="margin-top: 8px;">Structured ensemble</h4><p>A structured ensemble perturbs the forcing, landscape and observation terms to give uncertainty bands for extent and depth rather than a single map.</p>
-                    <dl class="io"><dt>In</dt><dd>Ensemble members</dd><dt>Out</dt><dd>Extent and depth uncertainty</dd></dl></div>
-                  <div class="slot" role="img" aria-label="Figure slot: ensemble uncertainty">Figure slot<small>Ensemble spread of the inundated extent.</small></div>
+                  <div><span class="idx">03</span><h4 style="margin-top: 8px;">FLO extent solve</h4><p>Forcing, landscape and observation terms are combined in the probabilistic model; soft anchors from SAR water pixels pull the solution toward what was actually seen. In one solve, a random walker leaving each unknown cell walks the mesh until it meets a water or non-water detection; the share that reach water first is the cell's flood probability.</p>
+                    <dl class="io"><dt>In</dt><dd>PERSIANN V3 forcing, mesh, Sentinel-1 water mask</dd><dt>Out</dt><dd>Per-event inundation probability and extent</dd></dl></div>
+                  <figure class="fig" data-od-id="fig-one-solve"><img src="assets/img/agu-one-solve-walkers.gif" width="1396" height="1020" loading="lazy" alt="Animation: random walkers leave a dashed box, walk cell to cell and vanish when they reach water or non-water detections; a levee turns one back; 8 of 10 reach water first, so p is about 0.8" data-lightbox data-caption="A random walker on the mesh gives every cell a flood probability: 8 of 10 walkers reach water first, p ≈ 0.8. Explanatory animation, not a run result."><figcaption>8 of 10 walkers reach water · p ≈ 0.8</figcaption></figure>
                 </div>
               </div>
             </div>
@@ -149,85 +148,61 @@
             <!-- 1.4 Flood events -->
             <div id="rafts-events" class="block" data-tabs data-od-id="rafts-events">
               <div class="block-head"><span class="idx">1.4</span><h3>Flood events</h3><span class="ui">Real events, RAFTS results</span></div>
+              <p class="body-lg muted" style="max-width: 62ch; margin-bottom: 24px;">Each run is scored against an independent flood map from a survey or an authority, next to the <em>satellite union</em>: all water any sensor (Sentinel-1, Landsat/HLS, MODIS) detected on any day of the same window. Permanent and mapped water are not scored on either map.</p>
+              <div class="stack" style="--stack: 24px; margin-bottom: 40px;" data-od-id="rafts-validation-summary">
+                <figure class="fig fig-plot" data-od-id="fig-field-labels"><img src="assets/img/agu-field-labels.png" width="2161" height="685" loading="lazy" alt="World map of the seven field-surveyed floods, each dot sized by surveyed flood area and named with its surveyor: Louisiana 2016 and Matthew 2016 (USGS), Harvey 2017 (FEMA, USGS), Brisbane 2022 (Brisbane City Council), Cyclone Gabrielle 2023 (Hawke's Bay councils), Storm Henk 2024 (Environment Agency), Valencia 2024 (Generalitat Valenciana)" data-lightbox data-caption="RAFTS is validated on field surveys and hand-labelled tiles: the seven field-surveyed floods, sized by surveyed flood area."><figcaption>Validation set · seven field-surveyed floods, sized by surveyed area</figcaption></figure>
+                <p class="body-lg">RAFTS finds more of the flood than all satellites combined.</p>
+                <figure class="fig fig-plot" data-od-id="fig-validation"><img src="assets/img/agu-validation.png" width="3552" height="1208" loading="lazy" alt="Tick-row charts. Field surveys, seven floods: recall 31 % for all satellites combined and 61 % for RAFTS; precision 78 % and 85 % inside the four surveys with a boundary. Hand labels, 581 tiles: recall 53 % and 69 %; precision 69 % and 65 %" data-lightbox data-caption="Recall and precision, all satellites combined vs. RAFTS. Field surveys (7 floods; precision inside the four surveys with a boundary) and hand labels (581 FloodPlanet tiles)."><figcaption>Summary · recall and precision · field surveys and hand labels</figcaption></figure>
+                <table class="table" data-od-id="validation-table"><caption class="sr-only">All satellites combined vs. RAFTS</caption>
+                  <thead><tr><th>Reference</th><th>Metric</th><th>All satellites</th><th>RAFTS</th></tr></thead>
+                  <tbody>
+                    <tr><td>Field surveys · 7 floods</td><td>Recall</td><td class="num">31 %</td><td class="num">61 %</td></tr>
+                    <tr><td>Field surveys · 4 with a boundary</td><td>Precision</td><td class="num">78 %</td><td class="num">85 %</td></tr>
+                    <tr><td>Hand labels · 581 tiles</td><td>Recall</td><td class="num">53 %</td><td class="num">69 %</td></tr>
+                    <tr><td>Hand labels · 581 tiles</td><td>Precision</td><td class="num">69 %</td><td class="num">65 %</td></tr>
+                  </tbody>
+                </table>
+                <p class="body-lg" style="margin-top: 16px;">On the largest rain day, satellites detected under 1 % of the RAFTS flood in 5 of 7 floods.</p>
+                <figure class="fig fig-plot" data-od-id="fig-rain-to-flood"><img src="assets/img/agu-rain-to-flood.png" width="3552" height="1600" loading="lazy" alt="Seven small charts, one per flood, on days from the rain onset: purple bars hanging from the top show daily rain; below, a blue bar for the water satellites detected that day and a navy bar for the RAFTS flood. On the largest rain day the blue bar is under 1 % of the navy bar in five floods, 5 % in Valencia and 43 % in Storm Henk" data-lightbox data-caption="Daily rain (purple), satellite-detected water (blue) and the RAFTS flood (navy), by days from the rain onset. Left column: Louisiana 2016, Matthew 2016, Harvey 2017, Brisbane 2022; right column: Gabrielle 2023, Storm Henk 2024, Valencia 2024."><figcaption>Summary · rain, satellite water and RAFTS flood, day by day</figcaption></figure>
+                <p class="ui muted">Left column, top to bottom: Louisiana 2016, Matthew 2016, Harvey 2017, Brisbane 2022. Right: Gabrielle 2023, Storm Henk 2024, Valencia 2024. Louisiana starts two days before the onset with an already-filled forested swamp; Storm Henk one day before, with water the satellites had already detected. On the largest rain day the satellite share is 5 % in Valencia and 43 % in Storm Henk.</p>
+              </div>
               <div class="row-between" style="margin-bottom: 24px;">
                 <div class="tabs" role="group" aria-label="Choose a flood event" data-od-id="event-tabs">
-                  <button class="tab" type="button" data-tab-for="event-1" aria-pressed="true">Event 01</button>
-                  <button class="tab" type="button" data-tab-for="event-2" aria-pressed="false">Event 02</button>
-                  <button class="tab" type="button" data-tab-for="event-3" aria-pressed="false">Event 03</button>
+                  <button class="tab" type="button" data-tab-for="event-valencia" aria-pressed="true">Valencia 2024</button>
+                  <button class="tab" type="button" data-tab-for="event-tejo" aria-pressed="false">Tejo 2026</button>
+                  <button class="tab" type="button" data-tab-for="event-rgs" aria-pressed="false">Rio Grande do Sul 2024</button>
                 </div>
-                <span class="ui muted">03 events · results pending</span>
+                <span class="ui muted">Hourly rain and river load · daily maps</span>
               </div>
 
-              <div data-tab-panel="event-1" data-od-id="event-1">
+              <div data-tab-panel="event-valencia" data-od-id="event-valencia">
                 <dl class="event-meta">
-                  <div><dt>Event</dt><dd class="muted">Event name · to be added</dd></div>
-                  <div><dt>Date</dt><dd class="muted mono">YYYY-MM-DD</dd></div>
-                  <div><dt>Basin · country</dt><dd class="muted">To be added</dd></div>
-                  <div><dt>Sensors</dt><dd>Sentinel-1 · MODIS · IMERG</dd></div>
+                  <div><dt>Event</dt><dd>Valencia flood</dd></div>
+                  <div><dt>Window</dt><dd class="mono">2024-10-29 → 11-05</dd></div>
+                  <div><dt>Region</dt><dd>Coastal plain south of Valencia, Spain</dd></div>
+                  <div><dt>Label</dt><dd>Generalitat Valenciana field survey</dd></div>
                 </dl>
-                <div class="triptych">
-                  <div class="slot" role="img" aria-label="Figure slot: Sentinel-1 observation">Figure slot · Observed<small>Sentinel-1 water mask during the event.</small></div>
-                  <div class="slot" role="img" aria-label="Figure slot: RAFTS extent">Figure slot · RAFTS extent<small>Estimated inundation extent on the mesh.</small></div>
-                  <div class="slot" role="img" aria-label="Figure slot: RAFTS depth">Figure slot · RAFTS depth<small>Estimated water depth over the extent.</small></div>
-                </div>
-                <div class="slot wide" style="margin-top: 16px;" role="img" aria-label="Figure slot: uncertainty and rainfall timeline">Figure slot · Uncertainty and rainfall<small>Ensemble spread beside the IMERG rainfall timeline for the event.</small></div>
-                <table class="table" style="margin-top: 24px;" data-od-id="event-1-metrics"><caption class="sr-only">Event 01 · extent and depth metrics</caption>
-                  <thead><tr><th>Metric</th><th>Value</th><th>Note</th></tr></thead>
-                  <tbody>
-                    <tr><td>Critical success index (extent)</td><td class="num muted">—</td><td class="muted">RAFTS extent vs. observed water mask</td></tr>
-                    <tr><td>Probability of detection</td><td class="num muted">—</td><td class="muted">Share of observed water captured</td></tr>
-                    <tr><td>False alarm ratio</td><td class="num muted">—</td><td class="muted">Share of predicted water not observed</td></tr>
-                    <tr><td>Depth RMSE</td><td class="num muted">—</td><td class="muted">Against reference depths where available</td></tr>
-                  </tbody>
-                </table>
+                <figure class="fig" data-od-id="fig-valencia-hourly"><img src="assets/img/agu-valencia-hourly-dark.gif" data-src-dark="assets/img/agu-valencia-hourly-dark.gif" data-src-light="assets/img/agu-valencia-hourly-light.gif" width="2040" height="1014" loading="lazy" alt="Animation, one frame per hour from 29 October to 5 November 2024: left, maps of the hour's PERSIANN V3 rain and the river discharge RAFTS routed, with a timeline of rain, the most loaded river's load and the daily RAFTS flood area; middle, the water satellites detected that day; right, the RAFTS flood map of that day" data-lightbox data-caption="Valencia, Spain, 2024: hourly PERSIANN V3 rain and river load, then daily satellite and RAFTS maps."><figcaption>Fig. 1.4a · Valencia · hourly rain and river load · daily satellite vs. RAFTS map</figcaption></figure>
               </div>
 
-              <div data-tab-panel="event-2" hidden data-od-id="event-2">
+              <div data-tab-panel="event-tejo" hidden data-od-id="event-tejo">
                 <dl class="event-meta">
-                  <div><dt>Event</dt><dd class="muted">Event name · to be added</dd></div>
-                  <div><dt>Date</dt><dd class="muted mono">YYYY-MM-DD</dd></div>
-                  <div><dt>Basin · country</dt><dd class="muted">To be added</dd></div>
-                  <div><dt>Sensors</dt><dd>Sentinel-1 · MODIS · IMERG</dd></div>
+                  <div><dt>Event</dt><dd>Tejo flood</dd></div>
+                  <div><dt>Window</dt><dd class="mono">2026-01-31 → 02-14</dd></div>
+                  <div><dt>Region</dt><dd>Lower Tejo, Portugal</dd></div>
+                  <div><dt>Finding</dt><dd>No satellite ever detected water on 22 % of the RAFTS flood</dd></div>
                 </dl>
-                <div class="triptych">
-                  <div class="slot" role="img" aria-label="Figure slot: Sentinel-1 observation">Figure slot · Observed<small>Sentinel-1 water mask during the event.</small></div>
-                  <div class="slot" role="img" aria-label="Figure slot: RAFTS extent">Figure slot · RAFTS extent<small>Estimated inundation extent on the mesh.</small></div>
-                  <div class="slot" role="img" aria-label="Figure slot: RAFTS depth">Figure slot · RAFTS depth<small>Estimated water depth over the extent.</small></div>
-                </div>
-                <div class="slot wide" style="margin-top: 16px;" role="img" aria-label="Figure slot: uncertainty and rainfall timeline">Figure slot · Uncertainty and rainfall<small>Ensemble spread beside the IMERG rainfall timeline for the event.</small></div>
-                <table class="table" style="margin-top: 24px;" data-od-id="event-2-metrics"><caption class="sr-only">Event 02 · extent and depth metrics</caption>
-                  <thead><tr><th>Metric</th><th>Value</th><th>Note</th></tr></thead>
-                  <tbody>
-                    <tr><td>Critical success index (extent)</td><td class="num muted">—</td><td class="muted">RAFTS extent vs. observed water mask</td></tr>
-                    <tr><td>Probability of detection</td><td class="num muted">—</td><td class="muted">Share of observed water captured</td></tr>
-                    <tr><td>False alarm ratio</td><td class="num muted">—</td><td class="muted">Share of predicted water not observed</td></tr>
-                    <tr><td>Depth RMSE</td><td class="num muted">—</td><td class="muted">Against reference depths where available</td></tr>
-                  </tbody>
-                </table>
+                <figure class="fig" data-od-id="fig-tejo-hourly"><img src="assets/img/agu-tejo-hourly-dark.gif" data-src-dark="assets/img/agu-tejo-hourly-dark.gif" data-src-light="assets/img/agu-tejo-hourly-light.gif" width="1200" height="591" loading="lazy" alt="Animation stepping through the Tejo flood in Portugal, 31 January to 14 February 2026: the hour's PERSIANN V3 rain and routed river load with a timeline, the water satellites detected that day, and the RAFTS flood map of that day" data-lightbox data-caption="Tejo, Portugal, 2026: rain and river load, then daily satellite and RAFTS maps. No satellite ever detected water on 22 % of the RAFTS flood. Shown every 8th hour."><figcaption>Fig. 1.4b · Tejo · rain and river load · daily satellite vs. RAFTS map · every 8th hour</figcaption></figure>
               </div>
 
-              <div data-tab-panel="event-3" hidden data-od-id="event-3">
+              <div data-tab-panel="event-rgs" hidden data-od-id="event-rgs">
                 <dl class="event-meta">
-                  <div><dt>Event</dt><dd class="muted">Event name · to be added</dd></div>
-                  <div><dt>Date</dt><dd class="muted mono">YYYY-MM-DD</dd></div>
-                  <div><dt>Basin · country</dt><dd class="muted">To be added</dd></div>
-                  <div><dt>Sensors</dt><dd>Sentinel-1 · MODIS · IMERG</dd></div>
+                  <div><dt>Event</dt><dd>Rio Grande do Sul flood</dd></div>
+                  <div><dt>Window</dt><dd class="mono">2024-05-02 → 05-16</dd></div>
+                  <div><dt>Region</dt><dd>Rio Grande do Sul, Brazil</dd></div>
+                  <div><dt>Finding</dt><dd>A RAFTS map from day 1; a full 30 m image only on day 7</dd></div>
                 </dl>
-                <div class="triptych">
-                  <div class="slot" role="img" aria-label="Figure slot: Sentinel-1 observation">Figure slot · Observed<small>Sentinel-1 water mask during the event.</small></div>
-                  <div class="slot" role="img" aria-label="Figure slot: RAFTS extent">Figure slot · RAFTS extent<small>Estimated inundation extent on the mesh.</small></div>
-                  <div class="slot" role="img" aria-label="Figure slot: RAFTS depth">Figure slot · RAFTS depth<small>Estimated water depth over the extent.</small></div>
-                </div>
-                <div class="slot wide" style="margin-top: 16px;" role="img" aria-label="Figure slot: uncertainty and rainfall timeline">Figure slot · Uncertainty and rainfall<small>Ensemble spread beside the IMERG rainfall timeline for the event.</small></div>
-                <table class="table" style="margin-top: 24px;" data-od-id="event-3-metrics"><caption class="sr-only">Event 03 · extent and depth metrics</caption>
-                  <thead><tr><th>Metric</th><th>Value</th><th>Note</th></tr></thead>
-                  <tbody>
-                    <tr><td>Critical success index (extent)</td><td class="num muted">—</td><td class="muted">RAFTS extent vs. observed water mask</td></tr>
-                    <tr><td>Probability of detection</td><td class="num muted">—</td><td class="muted">Share of observed water captured</td></tr>
-                    <tr><td>False alarm ratio</td><td class="num muted">—</td><td class="muted">Share of predicted water not observed</td></tr>
-                    <tr><td>Depth RMSE</td><td class="num muted">—</td><td class="muted">Against reference depths where available</td></tr>
-                  </tbody>
-                </table>
+                <figure class="fig" data-od-id="fig-rgs-hourly"><img src="assets/img/agu-rio-grande-do-sul-hourly-dark.gif" data-src-dark="assets/img/agu-rio-grande-do-sul-hourly-dark.gif" data-src-light="assets/img/agu-rio-grande-do-sul-hourly-light.gif" width="1440" height="503" loading="lazy" alt="Animation stepping through the Rio Grande do Sul flood in Brazil, 2 to 16 May 2024: the hour's PERSIANN V3 rain and routed river load with a timeline, the water satellites detected that day, and the RAFTS flood map of that day" data-lightbox data-caption="Rio Grande do Sul, Brazil, 2024: rain and river load, then daily satellite and RAFTS maps. A RAFTS map from day 1; a full 30 m image only on day 7. Shown every 6th hour."><figcaption>Fig. 1.4c · Rio Grande do Sul · rain and river load · daily satellite vs. RAFTS map · every 6th hour</figcaption></figure>
               </div>
             </div>
 
@@ -237,12 +212,41 @@
               <div class="split-even">
                 <dl class="dl">
                   <div><dt>Extent</dt><dd>Per-event inundation extent on the landscape mesh, with probability</dd></div>
-                  <div><dt>Depth</dt><dd>Water-depth field over the inundated extent</dd></div>
-                  <div><dt>Uncertainty</dt><dd>Structured-ensemble bands for extent and depth</dd></div>
+                  <div><dt>Source</dt><dd>Every cell marked detected, bridged or inferred</dd></div>
                   <div><dt>Figures</dt><dd>Diagnostic figures for every stage of the run</dd></div>
                   <div><dt>Reports</dt><dd>Reproducible metric reports per event and domain</dd></div>
                 </dl>
-                <div class="slot tall" role="img" aria-label="Figure slot: sample metric report">Figure slot · Sample report<small>One page of a reproducible metric report for a single event.</small></div>
+                <figure class="fig" data-od-id="fig-valencia-1030"><img src="assets/img/agu-rafts-valencia-1030.png" width="759" height="931" loading="lazy" alt="The RAFTS flood map of the coastal plain south of Valencia on 30 October 2024: detected, bridged and inferred water around the Albufera lagoon, with a 10 km scale bar" data-lightbox data-caption="The RAFTS flood map of Valencia, 30 October 2024. Blue: detected by a satellite that day. Green: bridged from a detection on a neighbouring day. Red: inferred. 10 km bar."><figcaption>Fig. 1.5 · Valencia, 30 Oct 2024 · blue detected · green bridged · red inferred</figcaption></figure>
+              </div>
+            </div>
+
+            <!-- 1.6 Worldwide -->
+            <div id="rafts-world" class="block" data-od-id="rafts-world">
+              <div class="block-head"><span class="idx">1.6</span><h3>Worldwide</h3><span class="ui">Daily maps made so far</span></div>
+              <p class="body-lg muted" style="max-width: 62ch; margin-bottom: 28px;">RAFTS has made daily flood maps for these floods so far. Each tile loops one frame per day; navy is the RAFTS flood.</p>
+              <span class="ui muted">World floods · 11</span>
+              <div class="thumbgrid" style="margin: 14px 0 32px;">
+                  <figure class="thumb" data-od-id="world-sumatra"><img src="assets/img/agu-world-sumatra.gif" width="350" height="245" loading="lazy" alt="RAFTS flood map of each day, Aceh, 2025-11-24 to 12-05, looping; navy is RAFTS flood"><figcaption><span>Aceh</span><span class="mono">2025-11-24 → 12-05</span></figcaption></figure>
+                  <figure class="thumb" data-od-id="world-rio-grande-do-sul"><img src="assets/img/agu-world-rio-grande-do-sul.gif" width="350" height="245" loading="lazy" alt="RAFTS flood map of each day, Rio Grande do Sul, 2024-05-02 to 05-16, looping; navy is RAFTS flood"><figcaption><span>Rio Grande do Sul</span><span class="mono">2024-05-02 → 05-16</span></figcaption></figure>
+                  <figure class="thumb" data-od-id="world-ditwah"><img src="assets/img/agu-world-ditwah.gif" width="400" height="280" loading="lazy" alt="RAFTS flood map of each day, Sri Lanka, 2025-11-26 to 12-05, looping; navy is RAFTS flood"><figcaption><span>Sri Lanka</span><span class="mono">2025-11-26 → 12-05</span></figcaption></figure>
+                  <figure class="thumb" data-od-id="world-boris"><img src="assets/img/agu-world-boris.gif" width="250" height="175" loading="lazy" alt="RAFTS flood map of each day, Poland, 2024-09-07 to 09-24, looping; navy is RAFTS flood"><figcaption><span>Poland</span><span class="mono">2024-09-07 → 09-24</span></figcaption></figure>
+                  <figure class="thumb" data-od-id="world-ingham"><img src="assets/img/agu-world-ingham.gif" width="400" height="280" loading="lazy" alt="RAFTS flood map of each day, Ingham, 2025-02-01 to 02-10, looping; navy is RAFTS flood"><figcaption><span>Ingham</span><span class="mono">2025-02-01 → 02-10</span></figcaption></figure>
+                  <figure class="thumb" data-od-id="world-mokwa"><img src="assets/img/agu-world-mokwa.gif" width="400" height="280" loading="lazy" alt="RAFTS flood map of each day, Mokwa, 2025-05-18 to 06-07, looping; navy is RAFTS flood"><figcaption><span>Mokwa</span><span class="mono">2025-05-18 → 06-07</span></figcaption></figure>
+                  <figure class="thumb" data-od-id="world-maiduguri"><img src="assets/img/agu-world-maiduguri.gif" width="400" height="280" loading="lazy" alt="RAFTS flood map of each day, Maiduguri, 2024-09-09 to 09-22, looping; navy is RAFTS flood"><figcaption><span>Maiduguri</span><span class="mono">2024-09-09 → 09-22</span></figcaption></figure>
+                  <figure class="thumb" data-od-id="world-helene"><img src="assets/img/agu-world-helene.gif" width="350" height="245" loading="lazy" alt="RAFTS flood map of each day, North Carolina, 2024-09-21 to 10-04, looping; navy is RAFTS flood"><figcaption><span>North Carolina</span><span class="mono">2024-09-21 → 10-04</span></figcaption></figure>
+                  <figure class="thumb" data-od-id="world-yagi"><img src="assets/img/agu-world-yagi.gif" width="400" height="280" loading="lazy" alt="RAFTS flood map of each day, Myanmar, 2024-09-09 to 09-20, looping; navy is RAFTS flood"><figcaption><span>Myanmar</span><span class="mono">2024-09-09 → 09-20</span></figcaption></figure>
+                  <figure class="thumb" data-od-id="world-tejo"><img src="assets/img/agu-world-tejo.gif" width="200" height="140" loading="lazy" alt="RAFTS flood map of each day, Portugal, 2026-01-31 to 02-14, looping; navy is RAFTS flood"><figcaption><span>Portugal</span><span class="mono">2026-01-31 → 02-14</span></figcaption></figure>
+                  <figure class="thumb" data-od-id="world-limpopo"><img src="assets/img/agu-world-limpopo.gif" width="300" height="210" loading="lazy" alt="RAFTS flood map of each day, Mozambique, 2026-01-16 to 02-01, looping; navy is RAFTS flood"><figcaption><span>Mozambique</span><span class="mono">2026-01-16 → 02-01</span></figcaption></figure>
+              </div>
+              <span class="ui muted">Labelled floods · 7</span>
+              <div class="thumbgrid" style="margin-top: 14px;">
+                  <figure class="thumb" data-od-id="world-valencia"><img src="assets/img/agu-case-valencia.gif" width="350" height="245" loading="lazy" alt="RAFTS flood map of each day, Valencia, 2024-10-27 to 11-07, looping; navy is RAFTS flood"><figcaption><span>Valencia</span><span class="mono">2024-10-27 → 11-07</span></figcaption></figure>
+                  <figure class="thumb" data-od-id="world-brisbane"><img src="assets/img/agu-case-brisbane.gif" width="400" height="280" loading="lazy" alt="RAFTS flood map of each day, Brisbane, 2022-02-20 to 03-07, looping; navy is RAFTS flood"><figcaption><span>Brisbane</span><span class="mono">2022-02-20 → 03-07</span></figcaption></figure>
+                  <figure class="thumb" data-od-id="world-gabrielle"><img src="assets/img/agu-case-gabrielle.gif" width="400" height="280" loading="lazy" alt="RAFTS flood map of each day, Hawke's Bay, 2023-02-11 to 02-22, looping; navy is RAFTS flood"><figcaption><span>Hawke&rsquo;s Bay</span><span class="mono">2023-02-11 → 02-22</span></figcaption></figure>
+                  <figure class="thumb" data-od-id="world-goldsboro"><img src="assets/img/agu-case-goldsboro.gif" width="400" height="280" loading="lazy" alt="RAFTS flood map of each day, Goldsboro, 2016-10-08 to 10-20, looping; navy is RAFTS flood"><figcaption><span>Goldsboro</span><span class="mono">2016-10-08 → 10-20</span></figcaption></figure>
+                  <figure class="thumb" data-od-id="world-harvey-wh"><img src="assets/img/agu-case-harvey-wh.gif" width="400" height="280" loading="lazy" alt="RAFTS flood map of each day, Houston, 2017-08-25 to 09-01, looping; navy is RAFTS flood"><figcaption><span>Houston</span><span class="mono">2017-08-25 → 09-01</span></figcaption></figure>
+                  <figure class="thumb" data-od-id="world-henk"><img src="assets/img/agu-case-henk.gif" width="300" height="210" loading="lazy" alt="RAFTS flood map of each day, England, 2024-01-01 to 01-12, looping; navy is RAFTS flood"><figcaption><span>England</span><span class="mono">2024-01-01 → 01-12</span></figcaption></figure>
+                  <figure class="thumb" data-od-id="world-louisiana"><img src="assets/img/agu-case-louisiana.gif" width="350" height="245" loading="lazy" alt="RAFTS flood map of each day, Louisiana, 2016-08-11 to 08-20, looping; navy is RAFTS flood"><figcaption><span>Louisiana</span><span class="mono">2016-08-11 → 08-20</span></figcaption></figure>
               </div>
             </div>
           </div>
@@ -250,26 +254,9 @@
       </div>
     </section>
 
-    <section class="section" id="quantum-ml" data-kind="current" data-od-id="quantum-ml">
-      <div class="wrap">
-        <div class="sec-head">
-          <span class="idx">02</span>
-          <span class="status">In progress · PhD</span>
-          <span class="ui muted">CHRS · UC Irvine · 2025 –</span>
-        </div>
-        <div class="split">
-          <div>
-            <h2 style="font-size: clamp(24px, 2.4vw, 34px);" data-od-id="quantum-title">Quantum Machine Learning in Hydrology</h2>
-            <ul class="tags" style="margin-top: 20px;"><li class="tag">Quantum ML</li><li class="tag">Hydrology</li></ul>
-          </div>
-          <p class="body-lg muted">A second doctoral thread at CHRS alongside RAFTS, exploring quantum machine learning for hydrological problems. Results will be posted here as they are ready to share.</p>
-        </div>
-      </div>
-    </section>
-
     <section class="section" id="archive" data-kind="archive" data-nocount data-od-id="archive-head" style="padding-bottom: 0;">
       <div class="wrap sec-head" style="margin-bottom: clamp(28px, 4vw, 56px);">
-        <span class="idx">03</span>
+        <span class="idx">02</span>
         <h2>Archive</h2>
         <span class="ui muted">Yonsei University · Hydrology &amp; Eco-climate Lab · 2021 – 2025</span>
       </div>
@@ -352,7 +339,7 @@
 
     <section class="section" id="more-archive" data-kind="archive" data-nocount data-od-id="more-archive">
       <div class="wrap">
-        <div class="sec-head"><span class="idx">04</span><h2>More from the archive</h2><span class="ui muted">Thesis and undergraduate research</span></div>
+        <div class="sec-head"><span class="idx">03</span><h2>More from the archive</h2><span class="ui muted">Thesis and undergraduate research</span></div>
         <div class="log">
           <article class="log-row" data-kind="archive" data-od-id="archive-thesis">
             <span class="mono muted">2025</span>
@@ -370,7 +357,7 @@
 
     <section class="section" id="funded-projects" data-kind="archive" data-nocount data-od-id="funded-projects">
       <div class="wrap">
-        <div class="sec-head"><span class="idx">05</span><h2>Funded projects</h2><span class="ui muted">Graduate researcher · Yonsei University</span></div>
+        <div class="sec-head"><span class="idx">04</span><h2>Funded projects</h2><span class="ui muted">Graduate researcher · Yonsei University</span></div>
         <div class="log">
           <article class="log-row" data-od-id="funded-keiti">
             <span class="mono muted">2023 – 26</span>
