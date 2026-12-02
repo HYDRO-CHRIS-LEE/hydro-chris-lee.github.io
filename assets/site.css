@@ -60,6 +60,7 @@ figure { margin: 0; }
 .split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gap); align-items: start; }
 .split-even { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); align-items: start; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.grid-2x2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
 .sticky { position: sticky; top: calc(var(--nav-h) + 24px); }
 .stack > * + * { margin-top: var(--stack, 20px); }
 .row-between { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; flex-wrap: wrap; }
@@ -259,7 +260,7 @@ html.light .toggle-handle { transform: translateX(14px); }
   .navlinks { display: none; }
   .navright .clock, .navright .toggle-label { display: none; }
   .menu-btn { display: flex; }
-  .split, .split-even, .hero-sub, .figgrid { grid-template-columns: 1fr; }
+  .split, .split-even, .hero-sub, .figgrid, .grid-2x2 { grid-template-columns: 1fr; }
   .sticky { position: static; }
   .log-row { grid-template-columns: 44px minmax(0, 1fr); }
   .log-row .pull { grid-column: 2; text-align: left; }

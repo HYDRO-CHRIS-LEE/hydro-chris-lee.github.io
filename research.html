@@ -78,10 +78,10 @@
           <div>
             <!-- 1.1 Overview -->
             <div id="rafts-overview" class="stack" style="--stack: 28px;" data-od-id="rafts-overview">
-              <p class="body-lg">RAFTS estimates daily flood water over unobservable by fusing satellite observations with a triangulated landscape mesh and the Forcing × Landscape × Observation (FLO) model.</p>
+              <p class="body-lg">RAFTS estimates daily flood water over unobservable areas by fusing satellite observations with a triangulated landscape mesh and the Forcing × Landscape × Observation (FLO) model.</p>
               <p class="body-lg muted">It runs end-to-end per chip or bounding-box domain, from GEE-mediated data acquisition through constraint-aware mesh generation and the FLO soft-anchor extent solve, and emits diagnostic figures plus reproducible metric reports.</p>
               <ul class="tags" aria-label="Inputs and components">
-                <li class="tag">Sentinel-1 SAR</li><li class="tag">MODIS</li><li class="tag">PERSIANN V3 precipitation</li><li class="tag">Landscape mesh</li><li class="tag">FLO model</li>
+                <li class="tag">Sentinel-1 SAR</li><li class="tag">Landsat / HLS</li><li class="tag">MODIS</li><li class="tag">PERSIANN V3 precipitation</li><li class="tag">Landscape mesh</li><li class="tag">FLO model</li>
               </ul>
               <div class="split-even" style="align-items: center;" data-od-id="rafts-agu-lead">
                 <figure class="fig" data-od-id="fig-valencia-rafts-daily"><img src="assets/img/agu-valencia-rafts-daily-dark.gif" data-src-dark="assets/img/agu-valencia-rafts-daily-dark.gif" data-src-light="assets/img/agu-valencia-rafts-daily-light.gif" width="549" height="749" loading="lazy" alt="Animation, one frame per day from 29 October to 5 November 2024: the RAFTS flood map of the coastal plain south of Valencia, navy flood water spreading around the Albufera lagoon" data-lightbox data-caption="The RAFTS flood map of Valencia, one frame per day, 29 October to 5 November 2024. Navy: RAFTS flood."><figcaption>Fig. 1.1a · Valencia, 29 Oct → 5 Nov 2024 · daily RAFTS flood map</figcaption></figure>
@@ -99,14 +99,20 @@
             <!-- 1.2 Satellite inputs -->
             <div id="rafts-inputs" class="block" data-od-id="rafts-inputs">
               <div class="block-head"><span class="idx">1.2</span><h3>Satellite inputs</h3><span class="ui">What each sensor contributes</span></div>
-              <p class="body-lg muted" style="max-width: 62ch; margin-bottom: 28px;">Three public data streams, pulled through Google Earth Engine for any chip or bounding-box domain. Each feeds a different term of the FLO model.</p>
+              <p class="body-lg muted" style="max-width: 62ch; margin-bottom: 28px;">Four public data streams, pulled through Google Earth Engine for any chip or bounding-box domain. Each feeds a different term of the FLO model.</p>
               <figure class="fig" style="margin-bottom: 28px;" data-od-id="fig-flo-card"><img src="assets/img/agu-flo-card-dark.png" data-src-dark="assets/img/agu-flo-card-dark.png" data-src-light="assets/img/agu-flo-card.png" width="1500" height="929" loading="lazy" alt="Illustrated landscape labelled with the FLO factors: forcing (F1 local rainfall, F2 upstream load, F3 abrupt release, F4 boundary level), landscape (L1 river corridor, L2 local terrain, L3 storage, L4 infrastructure, L5 boundary level) and observation (O1 direct evidence to O5 timing mismatch); dashed boxes are not in RAFTS yet" data-lightbox data-caption="Forcing, landscape and observation decide each unknown cell. Dashed boxes are not in RAFTS yet. Extended Data Figure 1, in preparation."><figcaption>Fig. 1.2 · Forcing, landscape and observation decide each unknown cell · dashed = not in RAFTS yet</figcaption></figure>
-              <div class="grid-3">
+              <div class="grid-2x2">
                 <div class="datacard" data-od-id="input-sentinel1">
                   <figure class="fig" data-od-id="fig-input-s1"><img src="assets/img/web-s1-valencia.jpg" width="1200" height="1200" loading="lazy" alt="Sentinel-1 VV backscatter, 31 October 2024, a 64 km square south of Valencia; flooded ground around the Albufera lagoon shows dark, low backscatter; colour bar −25 to −5 dB, 10 km scale bar" data-lightbox data-caption="Sentinel-1A VV backscatter, 31 October 2024, ascending pass, relative orbit 103. 64 km square centred on 39.35° N, 0.58° W. Smooth open water returns little signal and shows dark. Display −25 to 0 dB."></figure>
                   <h4>Sentinel-1 SAR</h4>
                   <p>C-band radar sees through cloud and at night, so it captures open water during the event itself. It is the Observation term.</p>
                   <dl class="specs"><dt>Band</dt><dd>C-band, VV</dd><dt>Resolution</dt><dd>30 m (RTC)</dd><dt>Revisit</dt><dd>6 – 12 days</dd><dt>Role</dt><dd>Observation · water extent</dd></dl>
+                </div>
+                <div class="datacard" data-od-id="input-landsat">
+                  <figure class="fig" data-od-id="fig-input-landsat"><img src="assets/img/web-landsat-valencia.jpg" width="1200" height="1200" loading="lazy" alt="Landsat 8 natural colour, 30 October 2024, a 24 km square over the plain south of Valencia; brown sediment-laden flood water covers the fields around the Albufera lagoon and a plume runs out to sea; scattered white cloud to the west; 5 km scale bar" data-lightbox data-caption="Landsat 8 OLI top-of-atmosphere reflectance, bands 4-3-2, 30 October 2024, 10:37 UTC, the morning after the peak. 24 km square centred on 39.36° N, 0.37° W; the scene covers only the eastern half of the 64 km square used by the other cards. 4 % of the square is cloud."></figure>
+                  <h4>Landsat / HLS</h4>
+                  <p>Landsat 8 and 9, harmonised with Sentinel-2 in HLS, add 30 m optical views of flood water whenever the sky is clear. They sharpen the extent where radar is ambiguous.</p>
+                  <dl class="specs"><dt>Product</dt><dd>Landsat 8 / 9 · HLS</dd><dt>Resolution</dt><dd>30 m</dd><dt>Revisit</dt><dd>2 – 3 days (HLS)</dd><dt>Role</dt><dd>Observation · water extent</dd></dl>
                 </div>
                 <div class="datacard" data-od-id="input-modis">
                   <figure class="fig" data-od-id="fig-input-modis"><img src="assets/img/web-modis-valencia.png" width="1200" height="1200" loading="lazy" alt="MODIS Aqua false colour, bands 7-2-1, 2 November 2024, the same 64 km square; land is green, flood water south of Valencia dark blue, clouds white and cyan; 10 km scale bar" data-lightbox data-caption="MODIS Aqua surface reflectance, bands 7-2-1, 2 November 2024, the same 64 km square. Water shows dark blue, cloud white. 26 % of the square is cloud on the clearest day of the event."></figure>
@@ -212,7 +218,7 @@
               <div class="block-head"><span class="idx">1.5</span><h3>Outputs</h3><span class="ui">What a run emits</span></div>
               <div class="split-even">
                 <dl class="dl">
-                  <div><dt>Extent</dt><dd>Per-event inundation extent on the landscape mesh, with probability</dd></div>
+                  <div><dt>Extent</dt><dd>Daily inundation extent on the landscape mesh, with probability</dd></div>
                   <div><dt>Source</dt><dd>Every cell marked detected, bridged or inferred</dd></div>
                   <div><dt>Figures</dt><dd>Diagnostic figures for every stage of the run</dd></div>
                   <div><dt>Reports</dt><dd>Reproducible metric reports per event and domain</dd></div>
