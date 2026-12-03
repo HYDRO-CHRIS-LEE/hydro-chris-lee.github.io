@@ -1,24 +1,24 @@
-/* Publications data (source: CV_Jonghyeok_LEE.pdf, Sep 2026). Edit this file to update publications.html.
+/* Publications data (source: CV_Jonghyeok_LEE.pdf, Dec 2026). Edit this file to update publications.html.
    articles:      { year, title, authors, venue, type, links[{label,url}] }
    presentations: { year, title, authors, event, detail, code | type, links[] }
    awards:        { year, title, org, topic, type } */
 window.PUBLICATIONS = {
-  updated: '2026-09-03',
+  updated: '2026-12-02',
   scholar: 'https://scholar.google.com/citations?user=217wzTQAAAAJ&hl=en',
   articles: [
+    {
+      year: '2027',
+      title: 'From detection to evidence: translating satellite rainfall into daily flood extent',
+      authors: 'Lee, J., & AghaKouchak, A.',
+      venue: '',
+      type: 'In preparation'
+    },
     {
       year: '2026',
       title: 'Role of river network information in streamflow prediction using Graph WaveNet and entity-aware LSTM models',
       authors: 'Seo, H., Lee, J., Choi, S., Kim, J., & Kim, Y.',
       venue: 'Journal of Hydrology',
-      type: 'In press'
-    },
-    {
-      year: '2025',
-      title: 'Two-dimensional Global Water Stress Assessment using CLM5',
-      authors: 'Lee, J., & Kim, Y.',
-      venue: '',
-      type: 'In preparation'
+      type: 'Journal'
     },
     {
       year: '2022',
@@ -29,6 +29,15 @@ window.PUBLICATIONS = {
     }
   ],
   presentations: [
+    {
+      year: '2026',
+      title: 'From Detection to Evidence: Rainfall-to-Flood Translator from Satellites',
+      authors: 'Lee, J., Nguyen, P., Do, S. K., Shearer, E. J., & AghaKouchak, A.',
+      event: 'AGU Annual Meeting 2026',
+      detail: 'Oral',
+      code: 'H31J-03',
+      type: 'Oral'
+    },
     {
       year: '2025',
       title: 'HuWaSI: Global Human-Centric Water Stress Assessment with CLM5',
@@ -41,7 +50,7 @@ window.PUBLICATIONS = {
       year: '2024',
       title: 'Enhancing CLM5.0 with Sectoral Water Withdrawals: Analysis of Hydrological Impacts',
       authors: 'Lee, J., & Kim, Y.',
-      event: 'AGU Fall Meeting 2024, Washington, D.C.',
+      event: 'AGU Annual Meeting 2024, Washington, D.C.',
       detail: 'Poster · Mon 9 Dec 2024',
       code: 'H13O-1199',
       links: [
@@ -53,7 +62,7 @@ window.PUBLICATIONS = {
       year: '2024',
       title: 'Assessing Streamflow Prediction Performance of GNNs Informed by Hydrological Distances in Watershed Networks',
       authors: 'Lee, J., Kim, J., Choi, S., & Kim, Y.',
-      event: 'AGU Fall Meeting 2024, Washington, D.C.',
+      event: 'AGU Annual Meeting 2024, Washington, D.C.',
       detail: 'Poster · Fri 13 Dec 2024',
       code: 'H11T-0991',
       links: [

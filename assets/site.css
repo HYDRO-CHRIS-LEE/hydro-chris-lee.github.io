@@ -301,7 +301,10 @@ html:not(.light) .fig-plot { background: var(--surface); }
 .tl-items .tl-item:last-child .tl-axis::before { bottom: auto; height: 32px; }
 .tl-items .tl-item:only-child .tl-axis::before { display: none; }
 .tl-media { padding-block: 24px; }
-.tl-media img { width: 100%; height: auto; border: 1px solid var(--border); cursor: zoom-in; transition: opacity .2s; }
+/* every moment thumbnail uses the same 4:3 frame (decorative crop); the lightbox shows the full photo */
+.tl-media.tl-multi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.tl-fig { margin: 0; }
+.tl-media img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 35%; background: var(--surface); border: 1px solid var(--border); cursor: zoom-in; transition: opacity .2s; }
 .tl-media img:hover { opacity: .88; }
 .tl-body { padding-block: 26px 24px; }
 .tl-body h3 { font-size: 18px; }

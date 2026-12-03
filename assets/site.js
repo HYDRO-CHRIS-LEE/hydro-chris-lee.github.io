@@ -116,7 +116,7 @@
         var imgs = images.map(function (im) {
           return '<figure class="tl-fig"><img src="' + esc(im.src) + '" width="' + esc(im.width) + '" height="' + esc(im.height) + '" alt="' + esc(im.alt || m.title) + '" loading="lazy" data-lightbox data-caption="' + esc(im.caption || m.title) + '"></figure>';
         }).join('');
-        var media = imgs ? '<div class="tl-media">' + imgs + '</div>' : '';
+        var media = imgs ? '<div class="tl-media' + (images.length > 1 ? ' tl-multi' : '') + '">' + imgs + '</div>' : '';
         return '<article class="tl-item' + (imgs ? '' : ' tl-text') + '" data-od-id="moment-' + esc(m.id || (g.year + '-' + (i + 1))) + '">' +
           '<span class="tl-month" aria-label="' + esc(m.month ? m.month + ' ' + g.year : g.year) + '">' + (showMonth ? esc(m.month) : '') + '</span>' +
           '<div class="tl-axis" aria-hidden="true"></div>' + media +
